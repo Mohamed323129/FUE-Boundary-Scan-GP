@@ -1,7 +1,7 @@
 # GP Environment Setup Progress
 
 Mode: MAINTENANCE MODE
-Last verified step: Elevated cleanup completed; smoke files and ise_smoke deleted, no ISE/ISim processes remain. Initial commit is pending.
+Last verified step: Environment setup completed and committed locally as 5f37efa (Build GP development environment). Separate Test/ project intentionally left untracked.
 
 ## Guide sections
 - [x] 0. Decisions made, and why — done (Windows ISE, WSL agents/GHDL, E: installation policy and WebPACK selected)
@@ -16,7 +16,7 @@ Last verified step: Elevated cleanup completed; smoke files and ise_smoke delete
 - [x] 9. Skills: ready-made or custom? — done (five custom skills plus reviewed find-skills and fpga-development installed and verified)
 - [x] 10. The learnharness decision — done (not installed; guide's teaching method is already in tutor-coder/vhdl-teaching)
 - [x] 11. How the agents work together — done (shared files, permissions and WSL project workflow configured)
-- [x] 12. End-to-end environment tests — done (12.1–12.4 passed and smoke cleanup completed; initial commit pending)
+- [x] 12. End-to-end environment tests — done (12.1–12.4 passed, smoke cleanup completed, initial commit created)
 - [x] 13. Common problems — done (actual setup issues diagnosed and documented in the relevant skills/progress)
 - [x] 14. What comes after the environment — done (future options reviewed; no project work started)
 
@@ -86,5 +86,6 @@ Last verified step: Elevated cleanup completed; smoke files and ise_smoke delete
 - Section 12.3 PASS: all seven agents discovered; orchestrator edit denied with identical before/after hash; doctor-reviewer edit/write tools unavailable with unchanged hash; tutor explained smoke register and logged STATUS; manager read the log; all agents listed the project skills.
 - ise-compat returned XILINX_VC_CHECK_NOOP=1 and hotfix hash F31D61BAE911A382DF552EE477B07F52729FC65B414F85617188591147BFA1E6 using read-only PowerShell. shell:ask was auto-approved for this non-interactive test.
 - skill-scout compared multiple PowerPoint candidates, wrote shared/SKILLS.md and installed nothing. It found a separate CRITICAL Snyk warning for anthropics pptx scripts/office/soffice.py; no PPTX skill installed.
+- Initial local Git commit: 5f37efa Build GP development environment. The separate Test/ project was intentionally not included.
 - Section 12.4 PASS: project created, synthesis/implementation completed, fuse elaboration completed, and ISim displayed the waveform with SMOKE PASS at 120 ns.
 - ISim initially failed with a child-process communication error and Application Error 0x40000015 in libSimBridgeData.dll. Replacing the project-local libPortability.dll with the verified hotfix (backup preserved) resolved it. Finding closed.

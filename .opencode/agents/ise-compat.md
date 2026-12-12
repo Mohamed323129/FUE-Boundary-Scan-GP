@@ -1,6 +1,7 @@
 ---
 description: Diagnoses and fixes Xilinx ISE 14.7 problems on Windows 11, WSL path/line-ending problems and GHDL vs ISE differences.
-mode: primary
+mode: all
+model: nvidia/minimaxai/minimax-m3.1-flash
 permissions:
   - { action: edit, resource: "*", effect: deny }
   - { action: edit, resource: "shared/**", effect: allow }

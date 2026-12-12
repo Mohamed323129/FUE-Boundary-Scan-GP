@@ -8,4 +8,6 @@
 2026-12-12 21:26 | env-keeper | All section 12 tests passed including ISim waveform and SMOKE PASS at 120 ns; entered MAINTENANCE MODE | SETUP_PROGRESS.md, shared/FINDINGS.md
 2026-12-12 21:45 | env-keeper | Removed smoke test artifacts and closed all ISE/ISim processes; preparing initial environment commit | src/, tb/, SETUP_PROGRESS.md
 2026-12-12 21:53 | env-keeper | Created local environment commit 5f37efa; separate Test/ project left untracked | SETUP_PROGRESS.md, shared/STATUS.md
+2026-12-12 23:22 | env-keeper | Created next-session workflow guide with exact agent prompts and presentation plan; next action is orchestrator Step A | docs/WORKFLOW_GUIDE.md, SETUP_PROGRESS.md
+2026-12-13 01:02 | env-keeper | Assigned and verified NVIDIA models/variants and modes for all seven agents; direct and subagent tests passed | .opencode/agents/, shared/DECISIONS.md, SETUP_PROGRESS.md
 

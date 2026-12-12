@@ -6,3 +6,13 @@
 - 2026-12-12 | All project agents respond in English.
 - 2026-12-12 | env-keeper edit/bash/webfetch are allowed for routine work; sensitive actions still require owner approval under its prompt. This permits routine commands, edits and web fetches without tool-level confirmation.
 - 2026-12-12 | Git uses local-only author m7md <m7md@localhost>; no GitHub remote is connected.
+- 2026-12-13 | NVIDIA agent model assignments, verified by direct responses:
+  - env-keeper: primary, nvidia/moonshotai/kimi-k3.1-pro#low; fallback nvidia/minimaxai/minimax-m3.1-flash. Low chosen for frequent workflow requests because Kimi medium was not available.
+  - orchestrator: primary, nvidia/z-ai/glm-5.3-flash#none; fallback nvidia/nvidia/nemotron-3.5-lightning-30b-a3b. None disables reasoning for speed.
+  - tutor-coder: primary, nvidia/nvidia/nemotron-3-ultra-550b-a55b#high; fallback nvidia/moonshotai/kimi-k3.1-pro#high. High maps to regular thinking for important teaching work.
+  - verifier: all, nvidia/moonshotai/kimi-k3.1-pro#high; fallback nvidia/poolside/laguna-xs-2.1. High chosen because Kimi medium was unavailable and verification quality matters.
+  - doctor-reviewer: all, nvidia/nvidia/nemotron-3-ultra-550b-a55b#high; fallback nvidia/moonshotai/kimi-k3.1-pro#high.
+  - ise-compat: all, nvidia/minimaxai/minimax-m3.1-flash with provider default; fallback nvidia/z-ai/glm-5.3-flash#none because GLM low was unavailable.
+  - skill-scout: all, nvidia/z-ai/glm-5.3-flash#none; fallback nvidia/nvidia/nemotron-3.5-lightning-30b-a3b.
+- 2026-12-13 | Menu levels reported by owner: Kimi low/high/max; GLM none/thinking/default; Nemotron Ultra none/medium/high; MiniMax none/thinking; Laguna default only; Nemotron Lightning none/default/thinking. Provider defaults use no variant suffix.
+- 2026-12-13 | All seven direct model tests and all four @name subagent tests passed on Linux OpenCode. Temporary NVIDIA HTTP 429 retries occurred; no 410 or unsupported-model fallback was needed.

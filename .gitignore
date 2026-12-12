@@ -1,0 +1,8 @@
+build/
+*.vcd
+*.cf
+*.o
+isim/
+xst/
+_xmsgs/
+*.log

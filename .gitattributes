@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.sch -text
+*.ise -text
+*.xise -text

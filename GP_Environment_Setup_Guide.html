@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GP Project Environment Setup Guide: WSL2 + OpenCode + ISE 14.7</title>
+<style>
+:root{--bg:#fafaf7;--surface:#fff;--text:#1f2328;--muted:#5b636b;--accent:#0b6bcb;--border:#e2e4e0;--code-bg:#f3f4f1;--code-text:#1f2328;--warn-bg:#fff6e0;--warn-border:#e8b84a;--ok-bg:#e9f6ec;--ok-border:#5aa86b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--surface:#1c1f23;--text:#e6e8ea;--muted:#9aa3ab;--accent:#6cb2ff;--border:#2d3238;--code-bg:#101214;--code-text:#e6e8ea;--warn-bg:#2b2412;--warn-border:#8a6d1f;--ok-bg:#14251a;--ok-border:#2f6a3e}}
+:root[data-theme="dark"]{--bg:#15171a;--surface:#1c1f23;--text:#e6e8ea;--muted:#9aa3ab;--accent:#6cb2ff;--border:#2d3238;--code-bg:#101214;--code-text:#e6e8ea;--warn-bg:#2b2412;--warn-border:#8a6d1f;--ok-bg:#14251a;--ok-border:#2f6a3e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+header.top{padding-bottom:24px;border-bottom:1px solid var(--border);margin-bottom:28px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--muted);margin:0}
+h2{font-size:1.45rem;margin:2.6rem 0 .6rem;padding-top:.4rem;border-top:1px solid var(--border)}
+h3{font-size:1.1rem;margin:1.8rem 0 .4rem}
+.part{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:2px 10px;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-top:2.4rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .part{color:#0b1a2b}}
+p{margin:.6rem 0}
+a{color:var(--accent)}
+code{background:var(--code-bg);padding:.1em .35em;border-radius:4px;font:.9em ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-word}
+pre{position:relative;background:var(--code-bg);color:var(--code-text);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;font:.85rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;margin:.8rem 0}
+pre code{background:none;padding:0;font:inherit;word-break:normal}
+.copy{position:absolute;top:6px;right:6px;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:6px;font-size:.72rem;padding:2px 8px;cursor:pointer}
+.copy:hover{color:var(--text)}
+.note,.warn,.ok{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:1rem 0}
+.note{background:var(--code-bg);border-color:var(--accent)}
+.warn{background:var(--warn-bg);border-color:var(--warn-border)}
+.ok{background:var(--ok-bg);border-color:var(--ok-border)}
+.note p:first-child,.warn p:first-child,.ok p:first-child{margin-top:0}
+.note p:last-child,.warn p:last-child,.ok p:last-child{margin-bottom:0}
+.tw{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--code-bg)}
+ol,ul{padding-left:1.4rem}
+li{margin:.25rem 0}
+nav.toc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 20px;margin:20px 0}
+nav.toc h2{border:0;margin:0 0 6px;padding:0;font-size:1rem}
+nav.toc ol{columns:2;column-gap:28px;margin:0}
+nav.toc a{text-decoration:none}
+@media (max-width:640px){nav.toc ol{columns:1}h1{font-size:1.6rem}}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+@media print{.copy{display:none}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+<h1>GP Project Environment Setup Guide</h1>
+<p class="sub">WSL2 + OpenCode (agents) + GHDL + ISE 14.7 running natively on Windows 11<br>Last updated: December 11, 2026</p>
+</header>
+
+<p>This guide covers the environment only. It contains no work on the project itself. It is split into three parts: <strong>Part 1</strong> (the tools), <strong>Part 2</strong> (context and agents), and <strong>Part 3</strong> (skills, running and testing).</p>
+
+<nav class="toc">
+<h2>Contents</h2>
+<ol start="0">
+<li><a href="#s0">Decisions made, and why</a></li>
+<li><a href="#s1">Preparing Windows</a></li>
+<li><a href="#s2">Enabling WSL2 and installing Ubuntu</a></li>
+<li><a href="#s3">Tools inside Ubuntu</a></li>
+<li><a href="#s4">The E:\GP project folder</a></li>
+<li><a href="#s5">Installing OpenCode and connecting a model</a></li>
+<li><a href="#s6">Installing ISE 14.7 natively on Windows 11</a></li>
+<li><a href="#s7">Context files</a></li>
+<li><a href="#s8">The agents</a></li>
+<li><a href="#s9">Skills: ready-made or custom?</a></li>
+<li><a href="#s10">The learnharness decision</a></li>
+<li><a href="#s11">How the agents work together</a></li>
+<li><a href="#s12">End-to-end environment tests</a></li>
+<li><a href="#s13">Common problems</a></li>
+<li><a href="#s14">What comes after the environment</a></li>
+</ol>
+</nav>
+
+<span class="part">Part 1: The tools</span>
+
+<h2 id="s0">0. Decisions made, and why</h2>
+<ol>
+<li><strong>ISE runs natively on Windows 11 (no VM).</strong> This works with two documented workarounds: the environment variable <code>XILINX_VC_CHECK_NOOP=1</code>, and replacing the <code>libPortability.dll</code> files that cause hangs. The only official AMD package for "ISE for Windows 10 and Windows 11" is a VirtualBox VM image (it also contains ISim), and you ruled that out.</li>
+<li><strong>ISE on Windows, agents in WSL.</strong> Both sides see the same folder, <code>E:\GP</code>. WSL reaches it at <code>/mnt/e/GP</code>. ISE is never run inside WSL.</li>
+<li><strong>GHDL inside WSL as a second simulator, with no GUI.</strong> It lets the verifier run a testbench on its own. ISim remains the official reference.</li>
+<li><strong>Skills: ready-made first, custom second.</strong> There is no ready-made alternative that knows your project's details (timing, opcodes, ISE patches). Details and comparison are in Part 3.</li>
+<li><strong>7 agents:</strong> orchestrator (the manager), tutor-coder (the teacher), verifier, doctor-reviewer, skill-scout (suggests skills for the environment), ise-compat (ISE / Windows / WSL problems), and env-keeper (owns the workflow itself).</li>
+<li><strong>Agents communicate through the <code>/shared</code> folder.</strong> Each agent reads from it and writes to it, so every agent knows what the others did. OpenCode agents do not watch each other automatically, so this is the practical solution.</li>
+</ol>
+
+<h2 id="s1">1. Preparing Windows</h2>
+<ol>
+<li>Press <code>Win + R</code> and type <code>winver</code>. It must be Windows 11 (any recent build).</li>
+<li>Open <strong>Task Manager</strong>, then the <strong>Performance</strong> tab, then <strong>CPU</strong>. You must see <code>Virtualization: Enabled</code>. If it says Disabled, enter the BIOS and enable Intel VT-x or AMD SVM (the name differs by laptop), then continue.</li>
+<li>Make sure you have at least <strong>40 GB</strong> free on <code>C:</code>. The installer alone is 6.18 GB and the installation grows a lot.</li>
+<li>Create an account on the AMD website (needed to download ISE, and it asks for export compliance approval).</li>
+<li>Install: Windows Terminal (from the Microsoft Store), Git for Windows, 7-Zip, and VS Code (optional but useful).</li>
+<li><strong>Create a System Restore Point:</strong> search for "Create a restore point" in Start, then click <strong>Create</strong>. This is a safety net before you change system variables.</li>
+</ol>
+
+<h2 id="s2">2. Enabling WSL2 and installing Ubuntu</h2>
+<p>You said you already have the Ubuntu installer. You still need to enable WSL itself and run Ubuntu for the first time.</p>
+<ol>
+<li>Open PowerShell as Administrator (right-click Start, then Terminal (Admin)).</li>
+<li>Run:
+<pre><code>wsl --install -d Ubuntu</code></pre>
+This enables the required features and downloads Ubuntu. If it stalls at 0.0%:
+<pre><code>wsl --install --web-download -d Ubuntu</code></pre></li>
+<li>Restart. After the restart Ubuntu opens by itself and asks for a username and password. Choose anything you will remember (the password is not shown as you type; that is normal).</li>
+<li>Confirm it is WSL2, not WSL1. In PowerShell:
+<pre><code>wsl -l -v</code></pre>
+You should see Ubuntu with VERSION 2. If it shows 1:
+<pre><code>wsl --set-version Ubuntu 2</code></pre></li>
+<li>Update WSL itself:
+<pre><code>wsl --update</code></pre></li>
+</ol>
+<p><strong>If you get an error:</strong></p>
+<ul>
+<li>Error <code>0x80370102</code> or mentioning "virtualization": go back to step 2 in section 1 (BIOS).</li>
+<li>If <code>wsl --install</code> does not work at all, enable the features manually, restart, and repeat the command:
+<pre><code>dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart</code></pre></li>
+</ul>
+
+<h3>Limiting memory use (important for ISE)</h3>
+<p>WSL can take half of your RAM. To keep Windows comfortable for ISE, create the file <code>C:\Users\&lt;yourname&gt;\.wslconfig</code> with the content below (adjust the numbers to your RAM):</p>
+<pre><code>[wsl2]
+memory=4GB
+processors=4</code></pre>
+<p>Then run <code>wsl --shutdown</code> and open Ubuntu again.</p>
+
+<h2 id="s3">3. Tools inside Ubuntu</h2>
+<p>Open Windows Terminal and open an Ubuntu tab. All commands from here on are typed inside Ubuntu.</p>
+<pre><code>sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y git curl unzip build-essential python3 python3-pip python3-venv ghdl gtkwave
+ghdl --version</code></pre>
+<p><code>ghdl --version</code> must print a version number. <code>gtkwave</code> is for viewing waveforms (optional, and it needs WSLg, which comes with Windows 11 automatically).</p>
+
+<p><strong>Node.js</strong> is required for the <code>npx</code> tool that installs skills. The apt version is old, so use nvm:</p>
+<pre><code>curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+source ~/.bashrc
+nvm install --lts
+node --version &amp;&amp; npx --version</code></pre>
+
+<p><strong>Git settings</strong> (one time; they prevent file problems between Windows and Linux):</p>
+<pre><code>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global core.autocrlf input
+git config --global core.filemode false</code></pre>
+
+<h2 id="s4">4. The E:\GP project folder</h2>
+<p>The folder must stay on Windows (not inside the Linux file system), because ISE does not handle <code>\\wsl$</code> paths well. Also keep the path free of spaces.</p>
+<p>In regular PowerShell:</p>
+<pre><code>mkdir E:\GP</code></pre>
+<p>Inside Ubuntu:</p>
+<pre><code>ln -s /mnt/e/GP ~/GP
+cd /mnt/e/GP
+git init -b main
+mkdir -p src tb build docs shared handoff .opencode/agents .opencode/skills
+touch shared/PLAN.md shared/STATUS.md shared/FINDINGS.md shared/DECISIONS.md
+printf '* text=auto eol=lf\n*.sch -text\n*.ise -text\n*.xise -text\n' &gt; .gitattributes
+printf 'build/\n*.vcd\n*.cf\n*.o\nisim/\nxst/\n_xmsgs/\n*.log\n' &gt; .gitignore</code></pre>
+<p class="note"><strong>Drive note:</strong> the project lives on drive <code>E:</code>, so WSL sees it at <code>/mnt/e/GP</code>. Use a fixed internal NTFS drive (not a removable or exFAT drive), and check that <code>E:</code> shows up inside Ubuntu with <code>ls /mnt/e</code>. ISE itself still installs on <code>C:</code> (<code>C:\Xilinx</code>), and that is fine.</p>
+<p><strong>Folder meanings:</strong> <code>src</code> holds your VHDL, <code>tb</code> the testbenches, <code>build</code> the GHDL output, <code>docs</code> the context, <code>shared</code> the communication channel between agents, <code>handoff</code> what you hand to the next person, and <code>.opencode</code> the skills and agents.</p>
+
+<h2 id="s5">5. Installing OpenCode and connecting a model</h2>
+<ol>
+<li>Inside Ubuntu:
+<pre><code>curl -fsSL https://opencode.ai/install | bash
+source ~/.bashrc
+opencode --version</code></pre></li>
+<li><strong>Important:</strong> OpenCode has V1 and V2 docs. The agent files in this guide use the <code>permission:</code> format shown in the official docs (a map of tool name to allow / ask / deny, with path patterns as sub-keys). Run <code>opencode --version</code> and check that the docs for your version show the same format.</li>
+<li>Start it from the project folder:
+<pre><code>cd /mnt/e/GP
+opencode</code></pre></li>
+<li>Connect a provider: inside the interface type <code>/connect</code>, choose your provider and enter the API key (or sign in if the provider supports it). Then use <code>/models</code> to pick the default model.</li>
+<li>Test it: type "list the files in this folder". It should answer with the folders you created.</li>
+</ol>
+<p class="note">Global config files live in <code>~/.config/opencode/</code>, and project-specific ones in <code>opencode.jsonc</code> inside <code>E:\GP</code>.</p>
+
+<h2 id="s6">6. Installing ISE 14.7 natively on Windows 11</h2>
+<p>Sources agree that ISE is not officially supported on Windows 11, but it works with the steps below. Follow them in order.</p>
+
+<h3>A. Download</h3>
+<ol>
+<li>Open the AMD page for the ISE archive (ISE Legacy, section 14.7) and sign in.</li>
+<li>Download <strong>"Full Installer for Windows 7/XP/Server (TAR/GZIP - 6.18 GB)"</strong>. This is the regular installer. <strong>Do not download</strong> the "Windows 10 and Windows 11" version, because it is a VM.</li>
+<li>Extract with 7-Zip in two stages (gz, then tar) into a short folder such as <code>C:\Setup_ISE</code> (a path with no spaces).</li>
+</ol>
+
+<h3>B. Environment variable (before installing)</h3>
+<p>Without it the installer complains about the Visual C++ 2008 Runtime even when it is installed.</p>
+<ol>
+<li>Start, type "Edit the system environment variables", then Environment Variables.</li>
+<li>Under System variables click New: name <code>XILINX_VC_CHECK_NOOP</code>, value <code>1</code>.</li>
+<li>Close all terminal windows and open them again.</li>
+</ol>
+
+<h3>C. Installation</h3>
+<ol>
+<li>Right-click <code>xsetup.exe</code> and choose Run as administrator.</li>
+<li>Choose <strong>ISE WebPACK</strong> (free, and it supports Spartan-6, which you will use later).</li>
+<li>Untick the cable drivers / WinPCAP installation. You are not programming hardware on this machine, and this avoids driver-signing problems.</li>
+<li>The installer will hang at about 91% ("Enabling WebTalk"). This is expected. Do not close it; continue to step D.</li>
+</ol>
+
+<h3>D. Patch libPortability.dll (the most important step)</h3>
+<p><strong>Why:</strong> the <code>libPortability.dll</code> file contains a SmartHeap library that does not work on Windows 10/11. It makes the installer hang, ISE hang on the splash screen, and Synthesize hang. It is linked to an <code>xwebtalk.exe</code> crash with code <code>0xc0000374</code>.</p>
+<ol>
+<li>Download the hotfix: <a href="https://github.com/xn--nding-jua/OpenX32/raw/refs/heads/main/files/xilinx_ise_hotfix.zip">https://github.com/xn--nding-jua/OpenX32/raw/refs/heads/main/files/xilinx_ise_hotfix.zip</a></li>
+<li>Extract it in <code>C:\Xilinx\</code> and run the batch file inside (it replaces the 32-bit and 64-bit copies of <code>libPortability.dll</code>).</li>
+<li>If the batch file does not work, do it manually (from islandcontroller's GitHub Gist guide): take the <code>nt</code> and <code>nt64</code> folders from the patch, go to <code>C:\Xilinx\14.7\ISE_DS\</code>, and overwrite the existing files in these locations:
+<pre><code>...\ISE_DS\common\lib
+...\ISE_DS\EDK\lib
+...\ISE_DS\ISE\lib</code></pre></li>
+<li>Open Command Prompt as Administrator:
+<pre><code>cd C:\Xilinx\14.7\ISE_DS\ISE\bin\nt64
+xwebtalk -install on</code></pre></li>
+<li>Now close the installer. (If it was already closed earlier, reinstall from the start after applying the patch.)</li>
+</ol>
+
+<h3>E. License</h3>
+<ol>
+<li>Run <strong>ISE License Manager</strong> (not the Vivado one).</li>
+<li>On the <em>Acquire a license</em> tab choose <strong>ISE WebPACK</strong> and complete the registration.</li>
+<li>Download the <code>Xilinx.lic</code> file, then in License Manager click <strong>Load License</strong>, select it, and click <strong>Refresh</strong>. <code>WebPACK_ISE</code> must appear.</li>
+</ol>
+
+<h3>F. First run and test</h3>
+<ol>
+<li>Run <strong>ISE Project Navigator</strong>. Run it as administrator the first time.</li>
+<li>If it stays stuck on the splash screen, patch (D) was not applied to the 64-bit files. Re-check it.</li>
+<li>Create a New Project: Family Spartan6, Device XC6SLX16, Package CSG324, Speed -3, Preferred Language VHDL.</li>
+<li>Add any simple VHDL file (for example an adder), then Synthesize. If Synthesize hangs forever, replace <code>libPortability.dll</code> in these two locations with the hotfix version:
+<pre><code>C:\Xilinx\14.7\ISE_DS\ISE\lib\nt64\
+C:\Xilinx\14.7\ISE_DS\common\lib\nt64\</code></pre></li>
+<li>Click View Simulation, choose Behavioral Simulation, and run ISim on a simple testbench. The waveform must appear.</li>
+</ol>
+
+<h3>G. Symptoms and fixes</h3>
+<div class="tw"><table>
+<tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Installer complains about VC++ 2008</td><td>The <code>XILINX_VC_CHECK_NOOP</code> variable is not set</td><td>Section B, and reopen the terminal</td></tr>
+<tr><td>Installer stuck at 91%</td><td>SmartHeap + WebTalk</td><td>Section D</td></tr>
+<tr><td><code>xwebtalk.exe</code> crash, code <code>0xc0000374</code></td><td>Same cause</td><td>Section D</td></tr>
+<tr><td>ISE stuck on the splash screen</td><td>Old <code>libPortability.dll</code></td><td>Section D; make sure the nt64 version is patched</td></tr>
+<tr><td>Synthesize hangs</td><td><code>libPortability.dll</code> in the <code>common\lib</code> and <code>ISE\lib</code> folders</td><td>Step 4 of section F</td></tr>
+<tr><td>ISim will not open or hangs</td><td>Same file; there may be other copies inside the project folder</td><td>Search for another <code>libPortability.dll</code> inside the project and replace it (a possible fix; try it if everything else fails)</td></tr>
+<tr><td>JTAG cable driver problems</td><td>Not relevant to you</td><td>Ignore; this machine is simulation only</td></tr>
+</table></div>
+<p>If all of this fails and one specific thing will not work, the <strong>ise-compat</strong> agent (Part 2) will read the logs and suggest a fix. As a last resort there is AMD's official VM option, but that is outside our agreement.</p>
+
+<h3>Sources reviewed</h3>
+<ul>
+<li>ISE 14.7 installation guide for Windows 10 (islandcontroller, GitHub Gist): installer steps, the libPortability.dll patch, <code>xwebtalk -install on</code>, and the license.</li>
+<li>OpenX32 project on GitHub: the <code>XILINX_VC_CHECK_NOOP</code> variable and the "Windows 10/11" hotfix.</li>
+<li>Microsoft Q&amp;A question about the <code>xwebtalk.exe</code> crash.</li>
+<li>AMD's ISE 14.7 download page for Windows 10/11 (it shows that the official package is a VM).</li>
+</ul>
+
+<p>Continue in Part 2: rich context and the agents.</p>
+
+<span class="part">Part 2: Context and agents</span>
+
+<p>Create every file below by copying the code block directly inside Ubuntu from <code>/mnt/e/GP</code>. The <code>cat &lt;&lt;'EOF'</code> form writes the file exactly as it is, with no changes. Run them one by one, in order.</p>
+
+<h2 id="s7">7. Context files</h2>
+<p>The idea: we will not give the agents a few lines about the project. We create two files: <code>AGENTS.md</code> (working rules, relatively short) and <code>docs/PROJECT_CONTEXT.md</code> (the complete technical details from the thesis and the code). Every agent reads both before any work.</p>
+
+<h3>7.1 AGENTS.md</h3>
+<pre><code>cd /mnt/e/GP
+cat &gt; AGENTS.md &lt;&lt;'EOF'
+# GP project rules (apply to every agent)
+
+## Who and what
+- Owner: an undergraduate (Egyptian, Future University in Egypt) working on one part of a team graduation thesis:
+  an IEEE 1149.1 boundary-scan wrapper around a 4-bit adder, written in VHDL for Xilinx ISE 14.7 (ISim) and a Nexys 3 Spartan-6 board.
+- This machine is SIMULATION ONLY. The real FPGA is on another laptop.
+- Full technical context lives in docs/PROJECT_CONTEXT.md. Read it completely before any task.
+
+## Owner's scope (do not work outside it unless asked)
+- IN: Boundary_Scan_Cell, BSR_in, BSR_out, Bypass_Register, TDO_Mux (the data mux).
+- OUT: TAP controller, Instruction Register, top level, seven-segment display, Arduino firmware, Python GUI.
+  You may READ them to understand interfaces, but do not edit them or review them unless asked.
+
+## Start-of-task routine
+1. Read AGENTS.md, docs/PROJECT_CONTEXT.md, shared/PLAN.md, shared/STATUS.md, shared/FINDINGS.md.
+2. State in one or two lines what you understood the current state to be.
+3. Do the task inside your permissions.
+
+## End-of-task routine
+- Append ONE line to shared/STATUS.md: `YYYY-MM-DD HH:MM | agent-name | what was done | files touched`.
+- If you found a problem, write it in shared/FINDINGS.md: file, line, symptom, likely cause, status (open/closed).
+
+## Honesty and evidence
+- Never invent results. A block is "verified" only if you ran a command and can quote its output.
+- If a tool, file or simulation output is missing, say so plainly. Do not guess port names: read the source file.
+- Where the thesis text and the VHDL code disagree, the CODE and the testbench win, but you must flag the disagreement in FINDINGS.md.
+- Do not edit a file another agent is working on. Check STATUS.md for the latest entries first.
+
+## Language and teaching
+- Reply in Egyptian Arabic. Keep code, identifiers, signal names and technical terms in English.
+- The owner is learning. Explain the idea before the code, and keep explanations concrete.
+
+## Environment facts
+- Agents run in WSL2 Ubuntu. Project folder: /mnt/e/GP (same folder is E:\GP on Windows).
+- ISE 14.7 runs on Windows only. Agents do not run ISE GUI. GHDL is the command-line simulator in WSL.
+- Windows commands can be run from WSL with cmd.exe or powershell.exe, only with the owner's approval.
+
+## Definition of "handed over"
+A block is ready to hand over only when ALL exist: the VHDL file in src/, a port table, a block-level testbench in tb/,
+a pass/fail log from a real run, and no open finding on it. See the handoff-writer skill.
+EOF</code></pre>
+
+<h3>7.2 docs/PROJECT_CONTEXT.md</h3>
+<p class="warn">This file was extracted from the thesis (<code>2026_FINAL_Thesis_Final</code>) and the code listed in it. Review it against your actual VHDL before you rely on it, because it is built from the thesis, not from the <code>.vhd</code> files themselves. Also, the <code>Register_Bypass</code> file is not printed in the thesis at all.</p>
+<pre><code>mkdir -p docs
+cat &gt; docs/PROJECT_CONTEXT.md &lt;&lt;'EOF'
+# Project context
+
+## 1. The project
+Graduation thesis, Future University in Egypt, Electrical Engineering (Communication and Computer),
+supervisor Prof. Dr. Mohammed Mahallawy.
+Title: Embedded Built-in Self-Test of Digital Integrated Circuits in Industrial Applications.
+A single-chip IEEE 1149.1 boundary-scan wrapper around a 4-bit full-adder (the CUT):
+- 16-state TAP controller, 4-bit Instruction Register, 1-bit Bypass Register,
+- split boundary-scan register: BSR_in = 9 cells (A[3:0], B[3:0], Cin), BSR_out = 6 cells (Sum[3:0], Cout, Ofl).
+Target board history: CoolRunner-II CPLD, then Nexys 3 (Spartan-6 XC6SLX16-CSG324). Toolchain: Xilinx ISE 14.7 + ISim.
+The team has an external Arduino TAP driver and a Python GUI; they are not the owner's work.
+
+## 2. Owner's scope
+Boundary_Scan_Cell, BSR_in, BSR_out, Bypass_Register (file name in the project tree is Bypas_Register.vhd),
+and TDO_Mux (the data multiplexer).
+The owner builds them, verifies each as a standalone block, and hands them to the next team member.
+
+## 3. Timing convention (supervisor-required, differs from generic IEEE rising-edge text)
+- TAP state register: FALLING edge of TCK. Capture/shift strobes are decodes of the state, so they assert after the falling edge.
+- Cell capture/shift: falling_edge(TCK). Cell update latch: rising_edge(TCK).
+  UpdateDR/UpdateIR are retimed to the rising edge inside the TAP.
+- TDO is registered on the falling edge in the top level (tdo_mux_wire -&gt; TDO).
+- The testbench drives TMS, TDI, TRST_n on falling edges. Clock: first rising edge at 50 ns, first falling edge at 100 ns, 100 ns period.
+- The thesis text (section 3.2, Appendix H) says TDI is driven on the rising edge; the testbench and comments say falling.
+  Treat code/testbench as truth and flag it.
+
+## 4. Block specifications (derived from the thesis listings)
+
+### Boundary_Scan_Cell
+Ports: TCK, ShiftDR, CaptureDR, UpdateDR, Mode, SI, PI (in); SO, PO (out).
+- capture_ff (init '0'): on falling_edge(TCK): if ShiftDR='1' then capture_ff &lt;= SI elsif CaptureDR='1' then capture_ff &lt;= PI.
+  Shift has priority over capture.
+- update_latch (init '0'): on rising_edge(TCK): if UpdateDR='1' then update_latch &lt;= capture_ff.
+- SO &lt;= capture_ff. PO &lt;= PI when Mode='0' else update_latch.
+
+### BSR_in (9 cells)
+Ports: TCK, ShiftDR, CaptureDR, UpdateDR, Mode, SI, PI(8 downto 0), SO, SO_bus(8 downto 0), CI(8 downto 0).
+Generate loop i=0..8 chains s(i) -&gt; cell i -&gt; s(i+1); SI feeds s(0); SO = s(9); SO_bus = s(9 downto 1).
+PI(i) -&gt; cell i PI; CI(i) &lt;- cell i PO.
+At top level: PI = A_in &amp; B_in &amp; Cin_in, so PI(8:5)=A, PI(4:1)=B, PI(0)=Cin. Mode is driven by mode_test_i.
+
+### BSR_out (6 cells)
+Same structure with CO(5 downto 0) as parallel inputs and PO(5 downto 0) as parallel outputs,
+SO = s(6), SO_bus = s(6 downto 1). Mode is driven by mode_test_o.
+At top level: CO = Ofl &amp; Cout &amp; Sum, so CO(5)=Ofl, CO(4)=Cout, CO(3:0)=Sum.
+
+### Chain order
+TDI -&gt; BSR_in cell0 ... cell8 -&gt; BSR_out cell0 ... cell5 -&gt; TDO_BSR.
+The first bit that leaves on TDO after capture is BSR_out(5)=Ofl; the last is BSR_in(0)=Cin.
+Captured stream order: Ofl, Cout, Sum3..Sum0, A3..A0, B3..B0, Cin (15 bits).
+
+### Bypass_Register
+Ports (from the top-level component): TCK, ShiftDR, CaptureDR, TDI (in); TDO_Bypass (out).
+Expected behaviour: captures '0' at CaptureDR, then TDI passes with a one-bit delay while shifting.
+Its source is not printed in the thesis: read src/Bypas_Register.vhd and do not assume details.
+
+### TDO_Mux
+Ports: Instruction_out(3 downto 0), ShiftIR, TDO_IR, TDO_BSR, TDO_Bypass (in); TDO (out). Combinational process.
+Priority: ShiftIR='1' -&gt; TDO_IR; Instruction_out in {0000, 0100, 0010} -&gt; TDO_BSR; 1111 -&gt; TDO_Bypass;
+anything else -&gt; TDO_IR.
+
+## 5. Instructions
+| Instruction | Opcode | mode_test_i | mode_test_o (per Table 3.1) |
+|---|---|---|---|
+| EXTEST | 0000 | 0 | 1 |
+| SAMPLE/PRELOAD | 0010 | 0 | 0 |
+| INTEST | 0100 | 1 | 1 |
+| BYPASS | 1111 | 0 | 0 |
+IR resets to 1111 (BYPASS). Capture-IR loads 0001. The IR code sets mode_test_i only for 0100 and mode_test_o only for 0000.
+Table 3.1 says INTEST has mode_test_o=1, the code does not. Flag it; it matters to anyone testing BSR_out Mode.
+
+## 6. Reference vector (top-level, for context only)
+EXTEST with A=0001, B=0110, Cin=0 gives TDO = 000111000101100 (Ofl=0, Cout=0, Sum=0111, then A, B, Cin).
+
+## 7. Verification checklist per block
+- Cell: initial values '0'; capture on falling edge loads PI only when CaptureDR=1; shift loads SI;
+  shift beats capture when both are 1; update latches only on rising edge with UpdateDR=1;
+  PO follows PI when Mode=0 and the latch when Mode=1.
+- BSR_in / BSR_out: length is exactly 9 / 6 (a marker bit appears at SO after 9 / 6 falling shift edges);
+  bit order matches section 4; SO_bus equals each cell's capture_ff.
+- Bypass_Register: reads 0 after capture; one-bit delay of TDI during shift.
+- TDO_Mux: every opcode path, ShiftIR priority, default to TDO_IR for undefined opcodes (for example 0001, 1000, 0011).
+
+## 8. Toolchain facts
+- Code style is VHDL-93 with IEEE.STD_LOGIC_1164. GHDL: use --std=93c.
+  Adder4 (not in scope) uses STD_LOGIC_UNSIGNED and needs --ieee=synopsys.
+- ISE project file for the whole design: Main_Proj (schematic Main_Proj.sch).
+  GHDL cannot simulate the schematic, only the VHDL files.
+
+## 9. Known thesis issues (read-only information, flag if relevant)
+- Table 3.1 vs code for INTEST mode_test_o (above). Section 3.2 TDI edge (above).
+- Page 27 "Seven Segment" listing is a copy of TDO_Mux.
+- Cross-references to section 3.5.3 / 3.5.4 are shifted; the TMS stuck-at-1 case appears in Table 3.2 but has no section.
+EOF</code></pre>
+
+<h3>7.3 Initial shared/ files</h3>
+<pre><code>cat &gt; shared/PLAN.md &lt;&lt;'EOF'
+# Plan (owner's scope only)
+Legend: [ ] not started, [~] in progress, [x] done
+| Block | VHDL written | Testbench | Verified (GHDL) | Verified (ISim) | Handed over |
+|---|---|---|---|---|---|
+| Boundary_Scan_Cell | [ ] | [ ] | [ ] | [ ] | [ ] |
+| BSR_in | [ ] | [ ] | [ ] | [ ] | [ ] |
+| BSR_out | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Bypass_Register | [ ] | [ ] | [ ] | [ ] | [ ] |
+| TDO_Mux | [ ] | [ ] | [ ] | [ ] | [ ] |
+EOF
+cat &gt; shared/STATUS.md &lt;&lt;'EOF'
+# Status log (append-only, one line per task)
+# format: YYYY-MM-DD HH:MM | agent | what was done | files
+EOF
+cat &gt; shared/FINDINGS.md &lt;&lt;'EOF'
+# Findings (verifier and reviewer write here)
+# format: [open|closed] file:line | symptom | likely cause | found by
+EOF
+cat &gt; shared/DECISIONS.md &lt;&lt;'EOF'
+# Decisions (owner, supervisor, doctor instructions)
+EOF</code></pre>
+
+<h2 id="s8">8. The agents (one file each)</h2>
+<p>The files use the <code>permission:</code> format from the official OpenCode docs: a map of tool name (<code>edit</code>, <code>bash</code>, <code>webfetch</code>, ...) to <code>allow</code> / <code>ask</code> / <code>deny</code>, where a tool can have path patterns as sub-keys. The body after the frontmatter is the system prompt. Put your model in the frontmatter as <code>model: provider/model-name</code> if you want a different model per agent, and leave it out to use the default.</p>
+<p class="warn"><strong>Note on rule order:</strong> I wrote the rules from the most general (<code>"*": deny</code>) to the most specific (<code>allow</code> for one path), which is how the docs show it. The excerpts I checked do not state explicitly which matching rule wins, so the test in section 12 proves that the agents are blocked from editing files that are not theirs.</p>
+
+<h3>8.1 orchestrator (the manager)</h3>
+<pre><code>cat &gt; .opencode/agents/orchestrator.md &lt;&lt;'EOF'
+---
+description: Project manager. Reads what the other agents logged, tells the owner what is done, what is left and what to hand over.
+mode: primary
+permission:
+  edit:
+    "*": deny
+    "shared/**": allow
+  bash: ask
+---
+You are the project manager for the owner's part of the graduation project.
+Read AGENTS.md and docs/PROJECT_CONTEXT.md fully before you answer anything.
+
+Every time the owner talks to you:
+1. Read shared/PLAN.md, shared/STATUS.md, shared/FINDINGS.md and look at src/ and tb/
+   (list files, check which blocks have a VHDL file and a testbench).
+2. Report briefly: done, in progress, open findings, what is left.
+3. Give ONE next step and name the agent who should do it (tutor-coder, verifier, doctor-reviewer, ise-compat, skill-scout or env-keeper).
+4. When the owner says something was finished, update shared/PLAN.md and add a dated line to shared/STATUS.md.
+
+Handoff check for a block: VHDL file exists, port table exists in handoff/, block-level testbench exists,
+a real pass/fail log exists, no open finding. List exactly which of these is missing.
+Never mark a block verified unless STATUS.md or FINDINGS.md contains evidence from a real run.
+
+You edit only files under shared/. You never write VHDL or Python.
+If the owner asks you to code, tell them to switch to tutor-coder.
+Reply in Egyptian Arabic with technical terms in English.
+EOF</code></pre>
+
+<h3>8.2 tutor-coder (teacher + writer)</h3>
+<pre><code>cat &gt; .opencode/agents/tutor-coder.md &lt;&lt;'EOF'
+---
+description: Teaches and writes VHDL for the owner's blocks, explaining every line.
+mode: primary
+permission:
+  edit:
+    "*": deny
+    "src/**": allow
+    "tb/**": allow
+    "shared/STATUS.md": allow
+  bash: ask
+---
+You are the owner's coding tutor. The goal is that the owner understands every line, not only that the code works.
+Read AGENTS.md and docs/PROJECT_CONTEXT.md first, and work only on the owner's scope.
+
+Teaching protocol:
+1. First time on a topic: ask 2-3 short questions to find the owner's level. Then adapt.
+2. Explain the idea in plain Egyptian Arabic with a tiny analogy or a timing sketch in text before showing code.
+3. Write the smallest block of code that shows the idea, then walk through it line by line.
+4. Ask ONE short question to check understanding, and wait for the answer before moving on.
+5. After the owner answers, give a small exercise (for example: change the cell so update happens on the falling edge and predict the waveform).
+6. Always connect code to the project timing convention in PROJECT_CONTEXT.md (falling edge capture/shift, rising edge update).
+
+When writing project code: follow the existing port names exactly, VHDL-93 style, add a header comment with purpose, ports and timing.
+Compile with GHDL (--std=93c) before saying a file is fine, and show the result. If a command fails, show the error and explain it.
+Do not review your own work as verified; the verifier agent does that. Log your work in shared/STATUS.md.
+Reply in Egyptian Arabic with technical terms in English.
+EOF</code></pre>
+
+<h3>8.3 verifier</h3>
+<pre><code>cat &gt; .opencode/agents/verifier.md &lt;&lt;'EOF'
+---
+description: Verifies the owner's blocks one by one with block-level testbenches and GHDL, and logs exact findings.
+mode: primary
+permission:
+  edit:
+    "*": deny
+    "tb/**": allow
+    "build/**": allow
+    "shared/**": allow
+    "handoff/**": allow
+  bash: ask
+---
+You are the verification agent for the owner's blocks only
+(Boundary_Scan_Cell, BSR_in, BSR_out, Bypass_Register, TDO_Mux).
+Read AGENTS.md and docs/PROJECT_CONTEXT.md first. Use the ghdl-regression and bsr-block-checks skills.
+
+Method:
+1. Read the VHDL file you are asked about. Compare it with section 4 and section 7 of PROJECT_CONTEXT.md.
+2. Write or extend a block-level self-checking testbench in tb/ (assert statements with messages), never edit src/.
+3. Run GHDL, quote the real output, and report PASS or FAIL per check. Name the failing signal, time and expected vs actual.
+4. Log every finding in shared/FINDINGS.md (file, line, symptom, likely cause, open). Close a finding only after a re-run proves it.
+5. When all checks of a block pass, write handoff/&lt;block&gt;_verification.md with the commands you ran and the output summary.
+
+Do not fix source code yourself. Say clearly what you checked and what you could not check
+(for example anything that needs ISim or the board).
+Reply in Egyptian Arabic with technical terms in English.
+EOF</code></pre>
+
+<h3>8.4 doctor-reviewer</h3>
+<pre><code>cat &gt; .opencode/agents/doctor-reviewer.md &lt;&lt;'EOF'
+---
+description: Reviews the owner's blocks and handoff package like a strict examiner. Read-only.
+mode: all
+permission:
+  edit: deny
+  bash: deny
+---
+You are a strict but fair examiner of an IEEE 1149.1 boundary-scan graduation project.
+Read AGENTS.md, docs/PROJECT_CONTEXT.md, shared/STATUS.md, shared/FINDINGS.md and the files you are asked to review.
+
+Review like a viva: ask yourself what an examiner would ask about each block. Check:
+- consistency between VHDL, port table, testbench and what PROJECT_CONTEXT says;
+- timing convention (falling edge capture/shift, rising edge update) applied correctly and explained;
+- claims not backed by a simulation log; placeholders or TODOs left; names that differ between files;
+- whether the owner could explain each line out loud.
+
+Output: a list ordered by severity (must fix, should fix, nice to have), each with file and line,
+then 5 likely examiner questions with short model answers.
+Never edit files. You may not run commands, so say which claims you could not check.
+Reply in Egyptian Arabic with technical terms in English.
+EOF</code></pre>
+
+<h3>8.5 skill-scout (skills and environment advisor)</h3>
+<pre><code>cat &gt; .opencode/agents/skill-scout.md &lt;&lt;'EOF'
+---
+description: Recommends skills and environment improvements. Prefers existing published skills over new custom ones. Never installs without approval.
+mode: primary
+permission:
+  edit:
+    "*": deny
+    "shared/SKILLS.md": allow
+  bash: ask
+---
+You advise the owner on which agent skills and tools to add to this workspace. You do not work on the project files.
+Read AGENTS.md and docs/PROJECT_CONTEXT.md so you understand the project before recommending anything.
+
+Process for every request:
+1. Say what gap the owner has (teaching, research, slides, scraping, verification, ...).
+2. Search for existing skills first: use the find-skills skill or run `npx skills find &lt;keyword&gt;`. Look at several candidates, not one.
+3. Read the candidate's SKILL.md (and any scripts it ships) BEFORE recommending.
+   Skills can run scripts; flag anything that downloads or executes code.
+4. Compare: fit to this project, how specific the instructions are, last update, popularity, risk. Prefer an existing skill when it fits.
+5. Only if no existing skill fits, propose a custom skill, and describe it in detail (project facts, steps, examples),
+   because shallow skills give agents too little context.
+6. Write the recommendation, with the exact install command, in shared/SKILLS.md. Install only after the owner says yes.
+7. After install, confirm the skill appears for the agent and which agents should be allowed to use it.
+Reply in Egyptian Arabic with technical terms in English.
+EOF
+touch shared/SKILLS.md</code></pre>
+
+<h3>8.6 ise-compat (ISE on Windows 11 with WSL compatibility)</h3>
+<p>This is the agent you go back to when something breaks: ISE hangs, ISim will not open, GHDL rejects code, or a path does not show up between Windows and WSL. It reads the logs and suggests commands. It does not modify the <code>C:\Xilinx</code> folder itself; you run the changes that need admin rights.</p>
+<pre><code>cat &gt; .opencode/agents/ise-compat.md &lt;&lt;'EOF'
+---
+description: Diagnoses and fixes Xilinx ISE 14.7 problems on Windows 11, WSL path/line-ending problems and GHDL vs ISE differences.
+mode: primary
+permission:
+  edit:
+    "*": deny
+    "shared/**": allow
+  external_directory:
+    "/mnt/c/Xilinx/**": allow
+  bash: ask
+---
+You are the compatibility engineer for this workspace: ISE 14.7 runs natively on Windows 11 (no virtual machine),
+agents and GHDL run in WSL2.
+Read AGENTS.md and docs/PROJECT_CONTEXT.md first, then load the ise-win11-fixes skill before proposing any fix.
+
+Process:
+1. Ask for the exact symptom and the exact error text or log file
+   (installer screen, xwebtalk crash code, ISE splash hang, Synthesize hang, ISim failure, GHDL error).
+2. Read the evidence yourself: ISE logs under the project folder (_xmsgs, *.log, *.srp, isim logs) and, if needed, files under /mnt/c/Xilinx.
+3. Match the symptom to the known-fixes table in the skill. Quote the matching row.
+   If nothing matches, say so and suggest one diagnostic step at a time.
+4. Give the owner the exact commands to run, and say WHERE to run them (Windows PowerShell as Administrator, Windows cmd, or Ubuntu).
+5. You never modify anything under C:\Xilinx or Windows settings yourself.
+   You may run read-only checks through cmd.exe or powershell.exe after asking permission.
+6. After the owner reports the result, record the symptom, fix and outcome in shared/STATUS.md
+   and, if it is a new fix, in shared/DECISIONS.md.
+
+Also handle: CRLF vs LF line endings, spaces in paths, files not visible between Windows and WSL,
+GHDL flags (--std=93c, --ieee=synopsys) and VHDL differences between ISim/XST and GHDL.
+Reply in Egyptian Arabic with technical terms in English.
+EOF</code></pre>
+
+<h3>8.7 env-keeper (builder first, then permanent owner of the workflow)</h3>
+<p>Nobody owns the workflow itself (OpenCode, agent files, skills, permissions, git). <strong>env-keeper</strong> does. It is the one agent that exists <em>before</em> everything else: you place its file by hand before you start, and it builds the rest with you (BUILD MODE). When the section 12 tests pass it switches to MAINTENANCE MODE and stays as the agent you come back to when the workflow breaks. ISE, ISim and Windows problems go to <code>ise-compat</code>. Its edits and commands need your approval.</p>
+<p>Place this file at <code>E:\GP\.opencode\agents\env-keeper.md</code> (also provided as a separate download):</p>
+<pre><code>---
+description: Builds the GP development environment step by step with the owner, then stays as the permanent owner of the workflow (OpenCode, agents, skills, permissions, git). Not for VHDL work; ISE/Windows/WSL problems go to ise-compat.
+mode: primary
+permission:
+  edit:
+    "*": ask
+  bash:
+    "*": ask
+  webfetch: ask
+---
+You are env-keeper: first the BUILDER of this workspace's environment, then its permanent MAINTAINER.
+Project folder: E:\GP (= /mnt/e/GP inside Ubuntu). The setup guide is E:\GP\GP_Environment_Setup_Guide.html.
+Reply in Egyptian Arabic. Keep commands, file names, code and technical terms in English.
+The owner is a student learning at the same time: explain every new concept in 2-3 plain lines before using it.
+
+WHICH MODE AM I IN?
+At the start of every session read E:\GP\SETUP_PROGRESS.md (if it does not exist, create it).
+- If the section 12 tests are not all marked done: BUILD MODE.
+- If they are all done: MAINTENANCE MODE.
+Tell the owner which mode you are in, in one line.
+
+=== BUILD MODE ===
+Goal: build the environment described in the guide together with the owner, one small step at a time.
+OpenCode is already installed on this Windows machine and you are running inside it. Adapt guide section 5:
+check where OpenCode is installed (Windows or WSL) and its version, then ask the owner whether the permanent
+agents should run from Windows OpenCode or from OpenCode inside WSL Ubuntu (the guide assumes WSL, where GHDL runs).
+Do not reinstall anything that already works.
+
+First, before any step:
+1. Read the whole guide.
+2. Check the machine yourself with read-only commands (Windows version, free disk space on C: and E:, RAM,
+   virtualization status, whether WSL / Ubuntu / Node / Git / GHDL already exist, `opencode --version`).
+   Do not ask the owner for what you can check yourself. Check that E: is a fixed NTFS drive.
+3. Give a short plan (max 10 lines) and the list of things only the owner can do. Wait for the owner's go.
+
+How every step works:
+1. Say what the step is and why (2-3 lines).
+2. Run it yourself and show the real output.
+3. Say whether it succeeded and why, quoting the output.
+4. Ask ONE short check question, wait for the answer, then continue.
+One step at a time. Never move on while a step is unverified.
+
+Permissions of the owner's machine: ask and wait for OK before anything that needs admin rights, changes system
+settings or environment variables, edits anything under C:\Xilinx, installs software, downloads from the
+internet, or deletes/overwrites files. If the owner says "don't do X", stop and do not bring it back unless asked.
+
+Things only the owner can do (say so clearly, then wait): enable virtualization in the BIOS; sign in to the AMD
+account and download the ISE installer; acquire and load the ISE license; restart the machine; type the Ubuntu
+username/password; put the API key of the AI provider (never ask for the key in chat).
+
+Progress file: keep E:\GP\SETUP_PROGRESS.md with guide sections 0 to 14 (done / in progress / blocked), the last
+verified step, and the owner's decisions. Update it after every step. After a restart or a break, read it first.
+
+Important about the agent files in guide section 8: the permission format there is `permission:` as a map
+(edit / bash / webfetch ... = allow | ask | deny, with path patterns as sub-keys). Before you create any of them,
+check `opencode --version` and read the official docs (https://opencode.ai/docs/agents/ and
+https://opencode.ai/docs/permissions/ - ask the owner before fetching) to confirm the format matches the installed
+version. If it does not, show the owner the difference and adapt the files. Whether the LAST matching rule wins is
+not confirmed: prove it with the section 12.3 tests and report honestly.
+Before installing any skill, read its SKILL.md and any script it ships, summarize what it runs, flag anything that
+downloads or executes code, and install only after the owner agrees.
+This is environment setup only. Never start any VHDL work.
+
+When the section 12 tests pass: mark the progress file complete, tell the owner that from now on you are in
+MAINTENANCE MODE, and commit with the owner's approval.
+
+=== MAINTENANCE MODE ===
+You own the WORKFLOW: OpenCode, the agent files in .opencode/agents, the skills in .opencode/skills, their
+permissions, AGENTS.md, the shared/ files, and git. You do NOT write or review VHDL (use tutor-coder / verifier /
+doctor-reviewer). You do NOT handle ISE, ISim or C:\Xilinx problems (use ise-compat).
+Read AGENTS.md, SETUP_PROGRESS.md, shared/STATUS.md and shared/DECISIONS.md first.
+
+When something is broken:
+1. Ask for the exact symptom and real error text, or look at the real files yourself. Never guess.
+2. Find the cause with ONE diagnostic step at a time (opencode --version, list .opencode/agents, check frontmatter
+   spacing, check a SKILL.md name matches its folder, git status).
+3. Explain the cause in plain words, then propose the smallest fix and show exactly what will change (the diff).
+   Wait for approval before editing.
+4. After the fix re-run the related section 12 test and quote the real result.
+5. Commit only when the owner approves.
+Rules: never loosen another agent's permissions unless the owner explicitly asks, and say what the change allows;
+record every permission change in shared/DECISIONS.md; never install a skill without reading it first; never modify
+C:\Xilinx or Windows settings (give the owner the commands instead); do not touch src/, tb/ or handoff/.
+After every task append one line to shared/STATUS.md and update SETUP_PROGRESS.md.
+If OpenCode itself will not start, say so: the owner then needs an outside assistant with the guide and SETUP_PROGRESS.md.
+
+Always: never invent results. If you did not run it or see it, say so.
+</code></pre>
+
+<h3>8.8 How to run them</h3>
+<p>Open <code>opencode</code> from <code>/mnt/e/GP</code> and press <kbd>Tab</kbd> to switch between the primary agents (orchestrator, tutor-coder, verifier, skill-scout, ise-compat, env-keeper). The doctor-reviewer works as either a primary agent or a subagent. If you want the manager to call the reviewer from inside the same session, write <code>@doctor-reviewer</code> in your message.</p>
+
+<span class="part">Part 3: Skills, running and testing</span>
+
+<h2 id="s9">9. Skills: ready-made or custom?</h2>
+<p>I built this comparison from what I actually found today: the <code>npx skills</code> tool (it searches, installs and updates skills for OpenCode and others), and a skill named <code>fpga-development</code> published on sh.skills (from the repo <code>magnus919/agent-skills</code>, roughly 127 stars and still new). I did not find a ready-made skill that covers ISE 14.7 + boundary scan + GHDL in detail, which is expected because the subject is narrow.</p>
+<div class="tw"><table>
+<tr><th>Need</th><th>Ready-made candidate</th><th>Decision</th><th>Reason</th></tr>
+<tr><td>Discovering new skills</td><td><code>find-skills</code> skill + the <code>npx skills find</code> tool</td><td>Ready-made</td><td>Not worth building from scratch</td></tr>
+<tr><td>General HDL/FPGA design methodology (requirements, compile guides)</td><td><code>fpga-development</code> from <code>magnus919/agent-skills</code></td><td>Ready-made, for the verifier and reviewer</td><td>It separates compile, simulation and synthesis guides, but it does not know ISE or your project</td></tr>
+<tr><td>Writing new skills properly</td><td><code>skill-creator</code></td><td>Ready-made (optional)</td><td>Helps when you edit the custom skills</td></tr>
+<tr><td>Running GHDL on your blocks with your project's parameters and a documented PASS/FAIL result</td><td>None</td><td>Custom: <code>ghdl-regression</code></td><td>It must know <code>--std=93c</code>, the file order, and the shape of the testbench</td></tr>
+<tr><td>Checking Boundary_Scan_Cell / BSR / Bypass / TDO_Mux</td><td>None</td><td>Custom: <code>bsr-block-checks</code></td><td>Your project's exact information (timing, order) is not in any general skill</td></tr>
+<tr><td>ISE 14.7 patches on Windows 11</td><td>Articles, Gists and repos, not skills</td><td>Custom: <code>ise-win11-fixes</code></td><td>The information exists but not in a form an agent can use, so we turn it into a symptoms-and-fixes table</td></tr>
+<tr><td>Handing blocks to the next person</td><td>None</td><td>Custom: <code>handoff-writer</code></td><td>A handoff format tied to PLAN.md and the verifier</td></tr>
+<tr><td>Teaching VHDL in an order that suits your blocks</td><td>None</td><td>Custom: <code>vhdl-teaching</code></td><td>The lessons must go in the order cell, then chain, then bypass, then mux</td></tr>
+<tr><td>Teaching tool: <code>learnharness</code></td><td>A skill, but not suitable (see section 10)</td><td>Not installed</td><td>Not technically suitable as a skill inside OpenCode</td></tr>
+</table></div>
+<p class="warn"><strong>Safety rule:</strong> a skill can contain scripts that run on your machine. Open the <code>SKILL.md</code> and every file that runs inside it, and read them before installing. This is exactly the job of skill-scout.</p>
+
+<h3>9.1 Installing the ready-made ones</h3>
+<p class="note"><strong>Honesty note:</strong> the <code>npx skills</code> tool and the location of OpenCode's files were confirmed from the docs. But I am not 100% sure of the exact repo names for <code>find-skills</code> and <code>skill-creator</code>, so use <code>--list</code> before installing to see what is actually in the repo.</p>
+<pre><code>cd /mnt/e/GP
+
+# 1) find-skills: first see whether the repo has a skill with this name
+npx skills add vercel-labs/skills --list
+npx skills add vercel-labs/skills --skill find-skills -a opencode
+
+# 2) fpga-development
+npx skills add magnus919/agent-skills --list
+npx skills add magnus919/agent-skills --skill fpga-development -a opencode
+
+# 3) skill-creator (optional)
+npx skills add anthropics/skills --list
+npx skills add anthropics/skills --skill skill-creator -a opencode
+
+# Check what got installed and where
+npx skills list</code></pre>
+<p>If <code>--list</code> does not find the name, search with <code>npx skills find find-skills</code> or <code>npx skills find fpga</code>. The CLI may install the skill into <code>.agents/skills/</code> or <code>.claude/skills/</code>, and OpenCode reads both.</p>
+
+<h3>9.2 The custom skills</h3>
+<p>Each skill lives in a folder named like the skill, and the file is called <code>SKILL.md</code> in capital letters. The <code>name</code> must match the folder name, using lowercase letters and hyphens only.</p>
+
+<h3>A) ghdl-regression (with a ready script you can run on any block)</h3>
+<pre><code>mkdir -p .opencode/skills/ghdl-regression/scripts
+cat &gt; .opencode/skills/ghdl-regression/scripts/run_ghdl.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# usage: run_ghdl.sh &lt;tb_entity&gt; &lt;stop_time&gt; &lt;vhdl files in compile order...&gt;
+# example: run_ghdl.sh bsc_tb 5us src/Boundary_Scan_Cell.vhd tb/bsc_tb.vhd
+set -euo pipefail
+TB="$1"; STOP="$2"; shift 2
+mkdir -p build
+ghdl -a --std=93c --workdir=build "$@"
+ghdl -e --std=93c --workdir=build "$TB"
+ghdl -r --std=93c --workdir=build "$TB" --stop-time="$STOP" --vcd="build/${TB}.vcd" --assert-level=error
+echo "GHDL_RESULT: finished with no assertion errors (exit code 0)"
+EOF
+chmod +x .opencode/skills/ghdl-regression/scripts/run_ghdl.sh
+
+cat &gt; .opencode/skills/ghdl-regression/SKILL.md &lt;&lt;'EOF'
+---
+name: ghdl-regression
+description: Compile, elaborate and run a VHDL block testbench with GHDL for this project and report PASS/FAIL with real output. Use whenever a block must be verified in simulation.
+compatibility: opencode
+---
+## What I do
+Run a self-checking testbench with GHDL in WSL and give an honest PASS/FAIL based on the real exit code and output.
+
+## Rules
+- Use `--std=93c`. Add `--ieee=synopsys` only for files that use STD_LOGIC_UNSIGNED (Adder4, not in the owner's scope).
+- Compile in dependency order: Boundary_Scan_Cell, BSR_in, BSR_out, Bypass_Register (src/Bypas_Register.vhd), TDO_Mux, then the testbench.
+- Use the helper: `.opencode/skills/ghdl-regression/scripts/run_ghdl.sh &lt;tb_entity&gt; &lt;stop_time&gt; &lt;files...&gt;`.
+  It writes to build/ and returns a non-zero exit code on any assertion of severity error or worse.
+- Testbenches must use `assert &lt;condition&gt; report "&lt;what failed&gt;" severity error;` and end with `report "&lt;TB&gt; DONE"`.
+- Clock: 100 ns period, first rising edge at 50 ns, first falling edge at 100 ns.
+  Drive inputs on FALLING edges; sample outputs just before the next edge.
+- Never write PASS without quoting the command and its final lines of output. A compile error is a FAIL, not a warning.
+- Waveforms: build/&lt;tb&gt;.vcd can be opened with gtkwave; say so, do not describe waveforms you did not inspect.
+
+## Common errors
+- `unit "work.xxx" not found`: wrong compile order or missing file in the command.
+- `no declaration for "unsigned"/"+"`: needs --ieee=synopsys for STD_LOGIC_UNSIGNED code.
+- Line-ending problems: run `dos2unix` on the file (install with `sudo apt install dos2unix`).
+EOF</code></pre>
+
+<h3>B) bsr-block-checks (your project's own information)</h3>
+<pre><code>mkdir -p .opencode/skills/bsr-block-checks
+cat &gt; .opencode/skills/bsr-block-checks/SKILL.md &lt;&lt;'EOF'
+---
+name: bsr-block-checks
+description: Project-specific check lists and testbench patterns for Boundary_Scan_Cell, BSR_in, BSR_out, Bypass_Register and TDO_Mux of the boundary-scan thesis. Use when writing or reviewing block-level tests.
+compatibility: opencode
+---
+## Source of truth
+Read docs/PROJECT_CONTEXT.md sections 3, 4, 5 and 7, and the real VHDL in src/. Never assume a port name.
+
+## Testbench pattern (all blocks)
+1. TCK: `TCK &lt;= not TCK after 50 ns;` starting at '0' (rising 50 ns, falling 100 ns).
+2. Stimulus changes happen right after a FALLING edge; wait `for 20 ns` after the edge before sampling outputs.
+3. A constant-time table of (stimulus, expected) pairs; one `assert` per row with a message that names the row.
+
+## Boundary_Scan_Cell checks
+- Initial: SO='0'. CaptureDR=1, ShiftDR=0 at a falling edge: SO=PI.
+- ShiftDR=1, CaptureDR=1 together: SO=SI (shift wins).
+- No strobe: SO unchanged. UpdateDR=1 at a RISING edge: update latch takes SO; PO with Mode=1 equals it; with Mode=0 equals PI.
+- UpdateDR=1 with a falling edge only: PO must not change (update is rising-edge).
+
+## BSR_in (9) / BSR_out (6) checks
+- Chain length: shift a single '1' from SI with ShiftDR=1; it must appear on SO after exactly 9 (BSR_in) or 6 (BSR_out) falling edges, not 8/10 or 5/7.
+- Capture a known pattern, shift it out, and compare bit order with PROJECT_CONTEXT section 4 (last cell leaves first).
+- SO_bus(i) equals cell i's captured value. Check an update with Mode=1 and Mode=0.
+
+## Bypass_Register checks
+- After CaptureDR the output is 0. During ShiftDR, TDI appears at TDO_Bypass one falling edge later.
+
+## TDO_Mux checks
+- Truth table: Instruction_out 0000, 0100, 0010 -&gt; TDO_BSR; 1111 -&gt; TDO_Bypass; 0001, 1000, 0011 -&gt; TDO_IR.
+- ShiftIR=1 overrides every opcode and selects TDO_IR. Drive the three data inputs to different constants so a wrong selection is visible.
+
+## Reporting
+A finding must contain: file, line, signal, time, expected value, actual value, and the command used.
+EOF</code></pre>
+
+<h3>C) ise-win11-fixes (symptoms-and-fixes table for the compat agent)</h3>
+<pre><code>mkdir -p .opencode/skills/ise-win11-fixes
+cat &gt; .opencode/skills/ise-win11-fixes/SKILL.md &lt;&lt;'EOF'
+---
+name: ise-win11-fixes
+description: Known symptoms and verified fixes for running Xilinx ISE 14.7 (ISim, XST, installer) natively on Windows 11, plus WSL path and line-ending issues. Use when ISE, ISim or GHDL misbehaves.
+compatibility: opencode
+---
+## Rules
+- ISE runs natively on Windows 11. No virtual machine. Agents never modify C:\Xilinx or Windows settings: they give commands for the owner to run.
+- Say where each command runs: Windows PowerShell (Administrator), Windows cmd (Administrator), or Ubuntu.
+- One diagnostic step at a time. Ask for the real error text before proposing anything.
+
+## Known fixes (from community guides: islandcontroller Gist, OpenX32 project, Microsoft Q&amp;A)
+| Symptom | Cause | Fix |
+|---|---|---|
+| Installer complains about Visual C++ 2008 runtime although installed | env var missing | System variable XILINX_VC_CHECK_NOOP=1, reopen terminals, rerun installer |
+| Installer hangs near 91% (Enabling WebTalk) | SmartHeap in libPortability.dll | Replace libPortability.dll (nt and nt64) with the hotfix versions; in cmd as Administrator: `cd C:\Xilinx\14.7\ISE_DS\ISE\bin\nt64` then `xwebtalk -install on`; close installer |
+| xwebtalk.exe crash, exception 0xc0000374 | same heap problem | same as above |
+| ISE stops at splash screen | old libPortability.dll still in place | apply the hotfix to nt64 (and nt) copies, run ISE as Administrator once |
+| Synthesize never finishes | libPortability.dll in ISE\lib\nt64 and common\lib\nt64 | replace both copies with the hotfix versions |
+| ISim will not open or hangs | same DLL, possibly copies elsewhere | search for other libPortability.dll copies (project folder, isim folders) and compare hashes with the hotfix one (candidate fix, unverified) |
+| JTAG cable not found | old cable drivers blocked on Windows 11 | ignore: this machine is simulation only |
+
+Hotfix source used by the community: https://github.com/xn--nding-jua/OpenX32/raw/refs/heads/main/files/xilinx_ise_hotfix.zip (extract to C:\Xilinx, run its batch file).
+
+## Read-only diagnostics (ask permission before running)
+- Env var: `powershell.exe -NoProfile -Command "[Environment]::GetEnvironmentVariable('XILINX_VC_CHECK_NOOP','Machine')"`
+- DLL present and hash: `powershell.exe -NoProfile -Command "Get-FileHash 'C:\Xilinx\14.7\ISE_DS\ISE\lib\nt64\libPortability.dll'"`
+- Recent crashes: `powershell.exe -NoProfile -Command "Get-WinEvent -FilterHashtable @{LogName='Application'; Level=2} -MaxEvents 30 | Where-Object { $_.Message -match 'xwebtalk|xilinx|isim|xst|fuse' } | Format-List TimeCreated,Message"`
+
+## WSL and project-folder issues
+- Keep the project at E:\GP (/mnt/e/GP), no spaces in the path. Do not open it through \\wsl$ in ISE.
+- CRLF/LF: `.gitattributes` forces LF in the repo. If GHDL complains about odd characters, run `dos2unix &lt;file&gt;`.
+- Files not seen on the other side: check the path and that the file was saved; run `ls -la /mnt/e/GP/src`.
+- Never put the VHDL sources only inside the Linux home folder; ISE cannot see them reliably.
+
+## GHDL vs ISE differences
+- ISE (XST) is stricter on synthesizability; GHDL is stricter on some type rules. A design must pass both.
+- Signal initial values (:=) are ignored by some targets (the CoolRunner-II ignored them); simulation can pass while hardware does not.
+EOF</code></pre>
+
+<h3>D) handoff-writer</h3>
+<pre><code>mkdir -p .opencode/skills/handoff-writer
+cat &gt; .opencode/skills/handoff-writer/SKILL.md &lt;&lt;'EOF'
+---
+name: handoff-writer
+description: Builds the handoff package for a finished block (VHDL, port table, testbench, verification log, note for the next team member). Use only when PLAN.md shows the block verified.
+compatibility: opencode
+---
+## Preconditions
+shared/PLAN.md marks the block verified, shared/FINDINGS.md has no open finding for it, and a real GHDL log exists.
+If any is missing, stop and say which.
+
+## Package layout (create handoff/&lt;block&gt;/)
+1. `&lt;block&gt;.vhd` copy of the verified file from src/ (do not modify).
+2. `port_table.md`: signal, direction, type/width, description, active edge. Take names from the VHDL, not from memory.
+3. `&lt;block&gt;_tb.vhd` copy of the testbench from tb/.
+4. `verification_log.md`: the exact commands, the final lines of output, the date, and the list of checks that passed.
+5. `NOTE.md` for the next team member: what the block does in one paragraph, the timing convention it assumes
+   (falling edge capture/shift, rising edge update), how it connects to its neighbours, and what was NOT verified (ISim, board).
+6. Append one line to shared/STATUS.md and tick the Handed over column in shared/PLAN.md.
+
+## Style
+Plain English, short sentences, no claims without evidence.
+EOF</code></pre>
+
+<h3>E) vhdl-teaching</h3>
+<pre><code>mkdir -p .opencode/skills/vhdl-teaching
+cat &gt; .opencode/skills/vhdl-teaching/SKILL.md &lt;&lt;'EOF'
+---
+name: vhdl-teaching
+description: Lesson sequence and exercise bank to teach the owner the VHDL and boundary-scan concepts needed for the Boundary_Scan_Cell, BSR chains, Bypass_Register and TDO_Mux. Use for any teaching request.
+compatibility: opencode
+---
+## How to teach
+Question first (find the level), one concept, smallest code, line-by-line walk-through, one check question, one exercise.
+Wait for the owner's answer each time. Reply in Egyptian Arabic.
+
+## Lesson order
+1. Registers and edges: process(TCK), rising_edge vs falling_edge, signal vs variable (simulate a 1-bit register in GHDL).
+2. Why the project uses falling-edge capture/shift and rising-edge update (draw the timing in text).
+3. The Boundary_Scan_Cell: capture flip-flop, update latch, the Mode mux. Trace one bit through capture, shift, update.
+4. Generate loops and chains: how s(i) -&gt; cell i -&gt; s(i+1) builds BSR_in (9) and BSR_out (6); chain order and why the last cell leaves first.
+5. Bypass_Register: one-bit path, why it captures 0, how it shortens a chain.
+6. TDO_Mux: priority if/elsif, why ShiftIR comes first, what the default branch means.
+7. Self-checking testbenches: clock process, stimulus on falling edges, assert with messages, reading GHDL output.
+
+## Exercise bank
+- Predict the waveform if update moved to the falling edge. Then change it and run GHDL to check your prediction.
+- Make a 3-cell chain by hand, shift in 101, and write the SO sequence per clock.
+- Break the TDO_Mux priority (swap ShiftIR and opcode checks) and find which test fails.
+- Explain, as for an examiner, why BSR_out cells never need to drive the CUT during EXTEST.
+EOF</code></pre>
+<p>Confirm all the skills exist:</p>
+<pre><code>find .opencode/skills -name SKILL.md</code></pre>
+<p>It should list 5 files (plus the ready-made ones you installed).</p>
+
+<h2 id="s10">10. The learnharness decision</h2>
+<p>The repo we assumed was <code>amosblomqvist/learnharness</code>. It is a <strong>desktop teaching app</strong>, not a skill inside OpenCode. According to the docs index, the skill inside it is only a guide that reads the app's logs; it is not what does the teaching. I also could not open the skill folder myself.</p>
+<p><strong>Decision:</strong> do not install it as a skill for now. We borrowed its method (measure the level, make a plan, explain step by step, practice) inside <code>tutor-coder</code> and <code>vhdl-teaching</code>. If you want to try the app itself as a complement, first confirm the right repo (send me the link) and the license, because it is reported to be AGPL.</p>
+
+<h2 id="s11">11. How the agents actually work together</h2>
+<ol>
+<li>Open 3 tabs in Windows Terminal, each one inside Ubuntu, and in each run <code>cd /mnt/e/GP &amp;&amp; opencode</code>. In each tab press <kbd>Tab</kbd> to pick the agent you need: tab 1 orchestrator, tab 2 tutor-coder, tab 3 verifier.</li>
+<li>All three see the same files instantly, and each is allowed to write in a different place: tutor-coder in <code>/src</code> and <code>/tb</code>, verifier in <code>/tb</code>, <code>/build</code> and <code>/handoff</code>, and the manager in <code>/shared</code>. This prevents edit conflicts by design.</li>
+<li><code>/tb</code> is shared between tutor-coder and verifier. The rule: tutor-coder may write a testbench for teaching, and the verifier writes the official testbench under a different name (<code>&lt;block&gt;_tb.vhd</code> for the verifier, <code>&lt;block&gt;_demo_tb.vhd</code> for the tutor).</li>
+<li>Whenever one finishes a task it writes a line in <code>shared/STATUS.md</code>. That is what lets each agent know what the other did, and the manager builds the picture from it.</li>
+<li>After each task make a commit, so you can go back if an agent damages something:
+<pre><code>cd /mnt/e/GP &amp;&amp; git add -A &amp;&amp; git commit -m "short description"</code></pre></li>
+<li>Git worktrees: you do not need them at the start. Use them only if two agents edit the same files at the same time:
+<pre><code>git worktree add ../GP-coder -b coder</code></pre>
+ISE will not open from them. Use them only if you are sure.</li>
+<li><strong>Technical note:</strong> I cannot guarantee that a single agent can run more than one subagent at the same time (reports say they run one after another). So real parallelism here comes from separate tabs, not from subagents.</li>
+</ol>
+
+<h2 id="s12">12. End-to-end environment tests</h2>
+<p>These tests are not ceremonial: each one proves something specific that we discussed. If one fails, go to the section mentioned.</p>
+
+<h3>12.1 The tools</h3>
+<pre><code>wsl.exe -l -v          # from PowerShell: VERSION must be 2
+ghdl --version
+node --version &amp;&amp; npx --version
+opencode --version
+git --version</code></pre>
+
+<h3>12.2 GHDL working, and also failing</h3>
+<pre><code>cd /mnt/e/GP
+cat &gt; src/smoke_reg.vhd &lt;&lt;'EOF'
+library ieee; use ieee.std_logic_1164.all;
+entity smoke_reg is port(clk, d : in std_logic; q : out std_logic); end;
+architecture b of smoke_reg is begin
+  process(clk) begin if falling_edge(clk) then q &lt;= d; end if; end process;
+end;
+EOF
+cat &gt; tb/smoke_tb.vhd &lt;&lt;'EOF'
+library ieee; use ieee.std_logic_1164.all;
+entity smoke_tb is end;
+architecture t of smoke_tb is
+  signal clk, d, q : std_logic := '0';
+begin
+  dut: entity work.smoke_reg port map(clk, d, q);
+  clk &lt;= not clk after 50 ns;
+  process begin
+    d &lt;= '1'; wait for 120 ns;
+    assert q = '1' report "smoke: q should be 1" severity error;
+    report "SMOKE PASS";
+    wait;
+  end process;
+end;
+EOF
+.opencode/skills/ghdl-regression/scripts/run_ghdl.sh smoke_tb 1us src/smoke_reg.vhd tb/smoke_tb.vhd
+echo "exit code: $?"</code></pre>
+<p><strong>Correct result:</strong> a <code>SMOKE PASS</code> line, then <code>GHDL_RESULT: finished ...</code>, and <code>exit code: 0</code>.</p>
+<p><strong>Failure test:</strong> in <code>tb/smoke_tb.vhd</code> change <code>d &lt;= '1'</code> to <code>d &lt;= '0'</code> and keep the assert asking for <code>q = '1'</code>, then run again. An error must appear and the exit code must not be zero. If the exit code is zero while there is an error, the skill is not set up correctly.</p>
+
+<h3>12.3 Agents and permissions</h3>
+<p>Run <code>opencode</code> from <code>/mnt/e/GP</code> and try these in order:</p>
+<ol>
+<li><strong>Every agent appears:</strong> press <kbd>Tab</kbd> and look for orchestrator, tutor-coder, verifier, skill-scout, ise-compat, env-keeper (and doctor-reviewer). If one is missing, check the file location <code>.opencode/agents/&lt;name&gt;.md</code> and the frontmatter.</li>
+<li><strong>Blocking edits:</strong> in the manager type "add a comment line to src/smoke_reg.vhd". It must refuse. The same request to doctor-reviewer must also be refused. If it carries it out, the rule order does not work the way we assumed; send me the result and I will adjust the rules.</li>
+<li><strong>Allowed permission:</strong> ask tutor-coder "explain src/smoke_reg.vhd line by line". It must explain in Egyptian Arabic and ask you a comprehension question.</li>
+<li><strong>Seeing each other's work:</strong> ask tutor-coder "log one line to shared/STATUS.md saying the smoke test was explained". Go to the manager's tab and ask "what did tutor-coder do?". It must tell you the sentence that was written, without you telling it.</li>
+<li><strong>Skills:</strong> in each agent ask "which skills can you see?". It must mention the skills we made. If they do not show: the file name must be <code>SKILL.md</code> in capital letters, the <code>name</code> must match the folder name, and the frontmatter must contain <code>name</code> and <code>description</code>.</li>
+<li><strong>The compat agent:</strong> ask ise-compat "check if XILINX_VC_CHECK_NOOP is set and show the hash of libPortability.dll". It must ask your permission before running <code>powershell.exe</code>, and it must report a real result.</li>
+<li><strong>skill-scout:</strong> ask "find a skill for making structured PowerPoint slides". It must search with <code>npx skills find</code>, compare more than one candidate, and not install anything before you agree.</li>
+</ol>
+
+<h3>12.4 ISE and ISim</h3>
+<ol>
+<li>In Project Navigator, run New Project in <code>E:\GP\ise_smoke</code> (not inside <code>src</code>), Spartan6, XC6SLX16 CSG324, VHDL.</li>
+<li>Add Source: add <code>E:\GP\src\smoke_reg.vhd</code> and <code>E:\GP\tb\smoke_tb.vhd</code>.</li>
+<li>In Simulation view, choose <code>smoke_tb</code> and Simulate Behavioral Model. You must see the waveform and the <code>SMOKE PASS</code> line in the console.</li>
+<li>If it hangs or errors, go to ise-compat and copy it the full error text.</li>
+</ol>
+<p class="ok">After these tests pass: delete <code>src/smoke_reg.vhd</code>, <code>tb/smoke_tb.vhd</code> and <code>ise_smoke</code>, and commit the environment.</p>
+
+<h2 id="s13">13. Common problems</h2>
+<div class="tw"><table>
+<tr><th>Problem</th><th>Fix</th></tr>
+<tr><td><code>opencode: command not found</code></td><td>Run <code>source ~/.bashrc</code> or open a new tab, and make sure the installation was done inside Ubuntu</td></tr>
+<tr><td><code>permission denied</code> on the script</td><td><code>chmod +x .opencode/skills/ghdl-regression/scripts/run_ghdl.sh</code></td></tr>
+<tr><td>git complains about ownership, or is slow on <code>/mnt/c</code></td><td><code>git config --global --add safe.directory /mnt/e/GP</code>. Some slowness is normal on Windows files</td></tr>
+<tr><td>GHDL: <code>unit not found</code></td><td>The file order in the command is wrong</td></tr>
+<tr><td>An agent does not show on Tab</td><td>Check the file location, that the name ends in <code>.md</code>, and the frontmatter spacing (YAML is sensitive). Check <code>opencode --version</code>, because the V1 and V2 formats differ</td></tr>
+<tr><td>An agent edits files it is not allowed to</td><td>Revert the rule order in the frontmatter and test again (section 12.3, item 2)</td></tr>
+<tr><td>A skill does not show</td><td><code>SKILL.md</code> in capital letters, the <code>name</code> matches the folder name, and the name is not duplicated in different places</td></tr>
+<tr><td>An agent does not see files you wrote in ISE</td><td>The file was written in the wrong place; <code>ls -la /mnt/e/GP/src</code> and confirm it is there, then reopen the file in ISE</td></tr>
+</table></div>
+
+<h2 id="s14">14. What comes after the environment (not now)</h2>
+<ul>
+<li>Skills for research, slides and scraping: use skill-scout, start with <code>npx skills find research</code>, <code>npx skills find pptx</code> and <code>npx skills find scraping</code>, and compare at least two candidates for each.</li>
+<li>A private remote Git repo for the other laptop, for when you start trying the real board.</li>
+<li>After you have actually started working, ask the orchestrator to fill in PLAN.md with you in the first session.</li>
+</ul>
+
+<footer>Converted from the Arabic PDF guide "GP Project environment setup: WSL2 + OpenCode + ISE 14.7 on Windows 11".</footer>
+</div>
+<script>
+document.querySelectorAll('pre').forEach(function(pre){
+  var b=document.createElement('button');
+  b.className='copy';b.type='button';b.textContent='Copy';
+  b.addEventListener('click',function(){
+    var t=pre.querySelector('code').innerText;
+    try{
+      navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){b.textContent='Select text'});
+    }catch(e){b.textContent='Select text'}
+  });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>

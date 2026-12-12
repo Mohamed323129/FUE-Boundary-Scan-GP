@@ -1,0 +1,10 @@
+# Status log (append-only, one line per task)
+# format: YYYY-MM-DD HH:MM | agent | what was done | files
+2026-12-12 16:00 | env-keeper | Created and verified shared context files; all agents set to English | AGENTS.md, docs/PROJECT_CONTEXT.md, shared/
+2026-12-12 16:05 | env-keeper | Reviewed official V2 agent and permission docs; found guide uses deprecated V1 format | SETUP_PROGRESS.md
+2026-12-12 17:45 | env-keeper | Created five custom skills and installed two reviewed ready-made skills; verified all seven agents and skill inventory | .opencode/, .agents/, shared/SKILLS.md
+2026-12-12 18:24 | tutor-coder | Section 12.3: smoke test was explained | shared/STATUS.md
+2026-12-12 18:35 | ise-compat | Section 12.3 read-only PowerShell check: XILINX_VC_CHECK_NOOP Machine=1; SHA256 libPortability.dll=F31D61BAE911A382DF552EE477B07F52729FC65B414F85617188591147BFA1E6; no changes made | shared/STATUS.md
+2026-12-12 21:26 | env-keeper | All section 12 tests passed including ISim waveform and SMOKE PASS at 120 ns; entered MAINTENANCE MODE | SETUP_PROGRESS.md, shared/FINDINGS.md
+2026-12-12 21:45 | env-keeper | Removed smoke test artifacts and closed all ISE/ISim processes; preparing initial environment commit | src/, tb/, SETUP_PROGRESS.md
+

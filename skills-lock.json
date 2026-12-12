@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "find-skills": {
+      "commit": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "fpga-development": {
+      "commit": "40d68483ff04e9f34487df1f06927aa717593cda",
+      "computedHash": "2a3bc61668963c180f523258761b8d6c5727537dc3e6ccd096c9f502f9bb89ed",
+      "skillPath": "fpga-development/SKILL.md",
+      "source": "magnus919/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

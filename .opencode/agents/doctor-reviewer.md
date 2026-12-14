@@ -1,7 +1,7 @@
 ---
 description: Reviews the owner's blocks and handoff package like a strict examiner. Read-only.
 mode: all
-model: nvidia/nvidia/nemotron-3-ultra-550b-a55b#high
+model: github-copilot/auto
 permissions:
   - { action: edit, resource: "*", effect: deny }
   - { action: shell, resource: "*", effect: deny }

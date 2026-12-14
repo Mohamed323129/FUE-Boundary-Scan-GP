@@ -1,7 +1,7 @@
 ---
 description: Project manager. Reads what the other agents logged, tells the owner what is done, what is left and what to hand over.
 mode: primary
-model: nvidia/z-ai/glm-5.3-flash#none
+model: github-copilot/auto
 permissions:
   - { action: edit, resource: "*", effect: deny }
   - { action: edit, resource: "shared/**", effect: allow }

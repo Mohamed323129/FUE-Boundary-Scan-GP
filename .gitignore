@@ -8,3 +8,4 @@ xst/
 _xmsgs/
 *.log
 .opencode/node_modules/
+node_modules/

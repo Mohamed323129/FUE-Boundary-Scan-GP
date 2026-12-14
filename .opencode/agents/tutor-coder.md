@@ -1,7 +1,7 @@
 ---
 description: Teaches and writes VHDL for the owner's blocks, explaining every line.
-mode: primary
-model: nvidia/nvidia/nemotron-3-ultra-550b-a55b#high
+mode: all
+model: github-copilot/auto
 permissions:
   - { action: edit, resource: "*", effect: deny }
   - { action: edit, resource: "src/**", effect: allow }

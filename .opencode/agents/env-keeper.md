@@ -1,7 +1,7 @@
 ---
 description: Builds the GP development environment step by step with the owner, then stays as the permanent owner of the workflow (OpenCode, agents, skills, permissions, git). Not for VHDL work; ISE/Windows/WSL problems go to ise-compat.
 mode: primary
-model: nvidia/moonshotai/kimi-k3.1-pro#low
+model: github-copilot/auto
 permissions:
   - { action: edit, resource: "*", effect: allow }
   - { action: shell, resource: "*", effect: allow }

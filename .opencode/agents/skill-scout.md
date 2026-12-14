@@ -1,7 +1,7 @@
 ---
 description: Recommends skills and environment improvements. Prefers existing published skills over new custom ones. Never installs without approval.
 mode: all
-model: nvidia/z-ai/glm-5.3-flash#none
+model: github-copilot/auto
 permissions:
   - { action: edit, resource: "*", effect: deny }
   - { action: edit, resource: "shared/SKILLS.md", effect: allow }

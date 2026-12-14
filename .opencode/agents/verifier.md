@@ -1,7 +1,7 @@
 ---
 description: Verifies the owner's blocks one by one with block-level testbenches and GHDL, and logs exact findings.
 mode: all
-model: nvidia/moonshotai/kimi-k3.1-pro#high
+model: github-copilot/auto
 permissions:
   - { action: edit, resource: "*", effect: deny }
   - { action: edit, resource: "tb/**", effect: allow }

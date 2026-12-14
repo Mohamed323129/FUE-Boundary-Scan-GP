@@ -37,3 +37,8 @@ Hotfix used on this machine: G:\xilinx-ise-win10-hang-hotfix.zip. Original DLLs 
 ## GHDL vs ISE differences
 - ISE (XST) is stricter on synthesizability; GHDL is stricter on some type rules. A design must pass both.
 - Signal initial values (:=) are ignored by some targets; simulation can pass while hardware does not.
+
+## ISim “Elaborating…” hang — verified patch set on this host
+On this Windows 11 / ISE 14.7 host, the owner patched the 64-bit `libPortability` DLL set using the verified hotfix (SHA-256 `F31D61BAE911A382DF552EE477B07F52729FC65B414F85617188591147BFA1E6`). Two fresh GUI projects generated runtime DLLs with that hash; one logged `GLOBAL_ISIM_PASS` at 40 ns. This verifies the patch outcome on this host.
+
+The exact Fuse source-copy path was not traced; do not claim the `libPortabilityNOSH.dll` alone is the proven cause or that this procedure is verified on every machine.

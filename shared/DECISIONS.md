@@ -27,3 +27,5 @@
 - 2026-12-14 15:59 | All eight project agents now use github-copilot/auto (verifier, skill-scout, ise-compat, env-keeper, doctor-reviewer added to the earlier three). The swarm audit flagged the five stale nvidia refs and they are cleared: no 
 vidia/ remains in .opencode/agents. Orchestrator confirmed on a real 2-worker run; uto routed it to muse-ember-1.1-free. Model switch owner-requested.
 - 2026-12-14 16:13 | presentation-maker: webfetch allow added, and its rules now permit downloading openly licensed images into output files/images/ via fetch_images.py with author/source/license recorded in the manifest. All other downloads/installs still need owner approval. Owner-requested.
+
+- 2026-12-14 | Owner approved changing ise-compat shell permission from ask to allow so it can control ISE via mouse/keyboard without per-action permission prompts. This grants arbitrary shell-command execution as the logged-in user, broader than GUI control alone. Agent instructions explicitly limit screen use to owner-requested ISE workflows and preserve bans on Xilinx-folder edits, Windows setting changes, installs, and out-of-scope VHDL edits.

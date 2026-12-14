@@ -1,24 +1,24 @@
-# GP Environment Setup Progress
+﻿# GP Environment Setup Progress
 
 Mode: MAINTENANCE MODE
-Last verified step: Added presentation-maker agent (discovered with model nemotron-3-ultra#high), installed editorial-deck-style and pptx-generator skills plus pptxgenjs/LibreOffice/Pillow, installed and micro-tested the swarm skill, and added a tested overload-retry script. Commit pending.
+Last verified step: Owner reports multiple fresh ISE projects work; independent checks confirm `ise_gui_probe` and `isim_global_test` generated runtime DLLs with hotfix hash F31D61..., and `isim_global_test` logged `GLOBAL_ISIM_PASS` at 40 ns. Added a qualified, host-specific verification note to `.opencode/skills/ise-win11-fixes/SKILL.md`. Fuse's exact copy source remains untraced; do not generalize to all machines. ProcMon troubleshooting was stopped per owner request.
 
 ## Guide sections
-- [x] 0. Decisions made, and why — done (Windows ISE, WSL agents/GHDL, E: installation policy and WebPACK selected)
-- [x] 1. Preparing Windows — done (restore point and utilities verified; owner selected E: for installations)
-- [x] 2. Enabling WSL2 and installing Ubuntu — done (Ubuntu WSL2 on E:, account verified, 4 GB RAM and 4 processors verified)
-- [x] 3. Tools inside Ubuntu — done (APT tools, native Node.js and Git configuration verified)
-- [x] 4. The E:\GP project folder — done (folders, shared files, attributes, home symlink and local Git main repository verified)
-- [x] 5. Installing OpenCode and connecting a model — done (native WSL v2.4.2 verified; owner connected provider, selected model and received a response)
-- [x] 6. Installing ISE 14.7 natively on Windows 11 — done (E: installation, DLL hotfix, WebTalk, first launch and owner-confirmed license loading; synthesis/ISim tests in section 12)
-- [x] 7. Context files — done (shared rules, technical context and initial shared files verified)
-- [x] 8. The agents — done (all seven custom agents discovered with V2 permissions; enforcement tests remain in section 12)
-- [x] 9. Skills: ready-made or custom? — done (five custom skills plus reviewed find-skills and fpga-development installed and verified)
-- [x] 10. The learnharness decision — done (not installed; guide's teaching method is already in tutor-coder/vhdl-teaching)
-- [x] 11. How the agents work together — done (shared files, permissions and WSL project workflow configured)
-- [x] 12. End-to-end environment tests — done (12.1–12.4 passed, smoke cleanup completed, initial commit created)
-- [x] 13. Common problems — done (actual setup issues diagnosed and documented in the relevant skills/progress)
-- [x] 14. What comes after the environment — done (future options reviewed; no project work started)
+- [x] 0. Decisions made, and why â€” done (Windows ISE, WSL agents/GHDL, E: installation policy and WebPACK selected)
+- [x] 1. Preparing Windows â€” done (restore point and utilities verified; owner selected E: for installations)
+- [x] 2. Enabling WSL2 and installing Ubuntu â€” done (Ubuntu WSL2 on E:, account verified, 4 GB RAM and 4 processors verified)
+- [x] 3. Tools inside Ubuntu â€” done (APT tools, native Node.js and Git configuration verified)
+- [x] 4. The E:\GP project folder â€” done (folders, shared files, attributes, home symlink and local Git main repository verified)
+- [x] 5. Installing OpenCode and connecting a model â€” done (native WSL v2.4.2 verified; owner connected provider, selected model and received a response)
+- [x] 6. Installing ISE 14.7 natively on Windows 11 â€” done (E: installation, DLL hotfix, WebTalk, first launch and owner-confirmed license loading; synthesis/ISim tests in section 12)
+- [x] 7. Context files â€” done (shared rules, technical context and initial shared files verified)
+- [x] 8. The agents â€” done (all seven custom agents discovered with V2 permissions; enforcement tests remain in section 12)
+- [x] 9. Skills: ready-made or custom? â€” done (five custom skills plus reviewed find-skills and fpga-development installed and verified)
+- [x] 10. The learnharness decision â€” done (not installed; guide's teaching method is already in tutor-coder/vhdl-teaching)
+- [x] 11. How the agents work together â€” done (shared files, permissions and WSL project workflow configured)
+- [x] 12. End-to-end environment tests â€” done (12.1â€“12.4 passed, smoke cleanup completed, initial commit created)
+- [x] 13. Common problems â€” done (actual setup issues diagnosed and documented in the relevant skills/progress)
+- [x] 14. What comes after the environment â€” done (future options reviewed; no project work started)
 
 ## Owner decisions
 - Permanent OpenCode location: WSL Ubuntu (owner delegated final choice; native installation selected for guide/Linux workflow compatibility; Windows OpenCode remains installed).
@@ -27,6 +27,7 @@ Last verified step: Added presentation-maker agent (discovered with model nemotr
 - Installation location: install everything possible on E:. C: is allowed only when technically unavoidable, after explanation and explicit owner approval.
 - Owner approved unavoidable WSL core components on C: and downloading Ubuntu with its virtual disk on E:.
 - ISE approach: use the Windows version with documented compatibility fixes; do not pursue Linux ISE inside WSL.
+- 2026-12-14 | Owner approved mouse/keyboard control of ISE for requested workflows without per-action permission prompts. `ise-compat` shell is set to allow; this also allows arbitrary shell commands as the logged-in user. See `shared/DECISIONS.md`.
 - Node.js installation method: nvm with current LTS inside Ubuntu on E:.
 - Session pause plan: after ISE reaches 100% and installation is verified, stop any remaining monitor, save progress, pause setup until tomorrow, and shut down the PC.
 
@@ -95,3 +96,8 @@ Last verified step: Added presentation-maker agent (discovered with model nemotr
 - 2026-12-14 | Demo deck built by `example_deck.js`, converted to PDF by LibreOffice and rendered with pdftoppm; six slides matched the navy/paper/teal-orange reference style.
 - 2026-12-14 | swarm skill installed from backnotprop/pstack (SHA-256 matched upstream, instructions only) and integrated into AGENTS.md plus shared/reports/README.md. Micro-test: 2 read-only workers raced on docs/WORKFLOW_GUIDE.md and returned identical PASS lines.
 - 2026-12-14 | Overload listener `scripts/opencode-retry.ps1` tested twice: a real NVIDIA overload stopped OpenCode after 11 internal retries (script exit 1, as designed), and a simulated HTTP 429 proved the resume branch (attempt 2 ran with `--continue "continue"` and exit 0).
+
+
+- 2026-12-14 | Created an ISE 14.7 on Windows 11 celebration invite; no environment changes.
+
+- 2026-12-14 | Prepared manager briefing prompt explaining WSL2 and Windows ISE/ISim responsibilities; no environment changes.

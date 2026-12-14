@@ -1,0 +1,7 @@
+vhdl work "Boundary_Scan_Cell.vhd"
+vhdl work "TDO_Mux.vhd"
+vhdl work "Bypass_Register.vhd"
+vhdl work "BSR_out.vhd"
+vhdl work "BSR_in.vhd"
+vhdl work "BS_Datapath_Wrapper.vhd"
+vhdl work "BS_Datapath_tb.vhd"

@@ -1,0 +1,7 @@
+vhdl isim_temp "Boundary_Scan_Cell.vhd"
+vhdl isim_temp "TDO_Mux.vhd"
+vhdl isim_temp "Bypass_Register.vhd"
+vhdl isim_temp "BSR_out.vhd"
+vhdl isim_temp "BSR_in.vhd"
+vhdl isim_temp "BS_Datapath_Wrapper.vhd"
+vhdl isim_temp "BS_Datapath_tb.vhd"

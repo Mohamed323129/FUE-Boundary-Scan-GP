@@ -1,7 +1,7 @@
 # GP Environment Setup Progress
 
 Mode: MAINTENANCE MODE
-Last verified step: Assigned and tested all seven agent model/mode lines on Linux OpenCode; direct responses and @name subagent tests passed. Documentation updated; commit pending.
+Last verified step: Built and verified Graphify navigation with 282 nodes and 40 communities; Linux agent query and graph update passed. Documentation updated; commit pending.
 
 ## Guide sections
 - [x] 0. Decisions made, and why — done (Windows ISE, WSL agents/GHDL, E: installation policy and WebPACK selected)

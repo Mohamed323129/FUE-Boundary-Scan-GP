@@ -12,7 +12,7 @@
   You may READ them to understand interfaces, but do not edit them or review them unless asked.
 
 ## Start-of-task routine
-1. Read AGENTS.md, docs/PROJECT_CONTEXT.md, shared/PLAN.md, shared/STATUS.md, shared/FINDINGS.md.
+1. Read AGENTS.md, docs/PROJECT_CONTEXT.md, input/README.md, shared/PLAN.md, shared/STATUS.md, shared/FINDINGS.md. Use input/README.md to select relevant original reference materials when needed.
 2. State in one or two lines what you understood the current state to be.
 3. Do the task inside your permissions.
 
@@ -53,3 +53,11 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `/home/m7md/.local/bin/graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+
+## Parallel swarm work
+- Use the swarm skill only for independent slices that can run safely in parallel.
+- orchestrator frames the work, chooses the workers and consolidates the results.
+- Every worker brief must state its exact scope, allowed files, verification method and required evidence.
+- Workers return PASS, ISSUES or BLOCKED. They must not edit the same files or append to shared/STATUS.md simultaneously.
+- Workers report back to orchestrator; orchestrator writes one consolidated result and one STATUS.md line.
+- Use only agents whose mode allows the required role. Read-only workers stay read-only.

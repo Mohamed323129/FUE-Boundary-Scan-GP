@@ -1,7 +1,7 @@
 # GP Environment Setup Progress
 
 Mode: MAINTENANCE MODE
-Last verified step: Built and verified Graphify navigation with 282 nodes and 40 communities; Linux agent query and graph update passed. Documentation updated; commit pending.
+Last verified step: Added presentation-maker agent (discovered with model nemotron-3-ultra#high), installed editorial-deck-style and pptx-generator skills plus pptxgenjs/LibreOffice/Pillow, installed and micro-tested the swarm skill, and added a tested overload-retry script. Commit pending.
 
 ## Guide sections
 - [x] 0. Decisions made, and why — done (Windows ISE, WSL agents/GHDL, E: installation policy and WebPACK selected)
@@ -89,3 +89,9 @@ Last verified step: Built and verified Graphify navigation with 282 nodes and 40
 - Initial local Git commit: 5f37efa Build GP development environment. The separate Test/ project was intentionally not included.
 - Section 12.4 PASS: project created, synthesis/implementation completed, fuse elaboration completed, and ISim displayed the waveform with SMOKE PASS at 120 ns.
 - ISim initially failed with a child-process communication error and Application Error 0x40000015 in libSimBridgeData.dll. Replacing the project-local libPortability.dll with the verified hotfix (backup preserved) resolved it. Finding closed.
+
+- 2026-12-14 | presentation-maker agent created in `.opencode/agents/presentation-maker.md` and discovered by `opencode debug agents` with model nvidia/nvidia/nemotron-3-ultra-550b-a55b (variant high). Edits limited to `output files/**` and `shared/STATUS.md`; shell asks.
+- 2026-12-14 | editorial-deck-style installed from the owner's ZIP after reading SKILL.md, references and all three scripts; pptx-generator (MiniMax, MIT) installed from GitHub. pptxgenjs in `.opencode/node_modules`, LibreOffice 26.2.7.3, Pillow and markitdown[pptx] in the gp venv.
+- 2026-12-14 | Demo deck built by `example_deck.js`, converted to PDF by LibreOffice and rendered with pdftoppm; six slides matched the navy/paper/teal-orange reference style.
+- 2026-12-14 | swarm skill installed from backnotprop/pstack (SHA-256 matched upstream, instructions only) and integrated into AGENTS.md plus shared/reports/README.md. Micro-test: 2 read-only workers raced on docs/WORKFLOW_GUIDE.md and returned identical PASS lines.
+- 2026-12-14 | Overload listener `scripts/opencode-retry.ps1` tested twice: a real NVIDIA overload stopped OpenCode after 11 internal retries (script exit 1, as designed), and a simulated HTTP 429 proved the resume branch (attempt 2 ran with `--continue "continue"` and exit 0).

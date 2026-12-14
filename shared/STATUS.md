@@ -1,4 +1,4 @@
-# Status log (append-only, one line per task)
+﻿# Status log (append-only, one line per task)
 # format: YYYY-MM-DD HH:MM | agent | what was done | files
 2026-12-12 16:00 | env-keeper | Created and verified shared context files; all agents set to English | AGENTS.md, docs/PROJECT_CONTEXT.md, shared/
 2026-12-12 16:05 | env-keeper | Reviewed official V2 agent and permission docs; found guide uses deprecated V1 format | SETUP_PROGRESS.md
@@ -12,3 +12,8 @@
 2026-12-13 01:02 | env-keeper | Assigned and verified NVIDIA models/variants and modes for all seven agents; direct and subagent tests passed | .opencode/agents/, shared/DECISIONS.md, SETUP_PROGRESS.md
 2026-12-14 03:03 | env-keeper | Built and verified Graphify navigation, project skill, plugin and WSL wrapper; agent query and graph update passed | AGENTS.md, .gitignore, .opencode/, shared/DECISIONS.md
 
+2026-12-14 05:31 | orchestrator | Swarm micro-test: 2 read-only workers (verifier, doctor-reviewer) raced on docs/WORKFLOW_GUIDE.md; both returned PASS with identical resume section; no files edited by workers | shared/STATUS.md
+2026-12-14 14:20 | env-keeper | Added presentation-maker agent with editorial/pptx skills and verified demo deck; installed and micro-tested swarm; built and tested overload-retry script | .opencode/agents/presentation-maker.md, .opencode/skills/editorial-deck-style/, .agents/skills/pptx-generator/, .agents/skills/swarm/, scripts/opencode-retry.ps1, AGENTS.md, shared/reports/README.md
+2026-12-14 14:21 | env-keeper | tutor-coder now loads casual-notebook-pdf for notebook/PDF requests; live run returned the skill path and build command | .opencode/agents/tutor-coder.md, shared/STATUS.md
+2026-12-14 14:24 | env-keeper | Committed presentation maker, swarm workflow and retry script | git
+2026-12-14 14:25 | env-keeper | Owner confirmed /swarm command is visible in the composer; command file verified end to end | .opencode/commands/swarm.md

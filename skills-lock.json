@@ -13,6 +13,20 @@
       "skillPath": "fpga-development/SKILL.md",
       "source": "magnus919/agent-skills",
       "sourceType": "github"
+    },
+    "pptx-generator": {
+      "commit": "02853d885acb1abc157477ce00c4d98a8ed14a71",
+      "computedHash": "24b3ddb758e27dbfecb4fea6de0330bef46cd092c1f5e710e548b22a343f8016",
+      "skillPath": "skills/pptx-generator/SKILL.md",
+      "source": "MiniMax-AI/skills",
+      "sourceType": "github"
+    },
+    "swarm": {
+      "commit": "a1940ee2ebf6759bf801878b114f895d40dd0e50",
+      "computedHash": "048d35b41053860ba73ad6e28349c3d4ed488d118f1e2f5c42d5795b98e09dc5",
+      "skillPath": "skills/swarm/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
     }
   },
   "version": 2

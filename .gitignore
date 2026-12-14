@@ -7,3 +7,4 @@ isim/
 xst/
 _xmsgs/
 *.log
+.opencode/node_modules/
